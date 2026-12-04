@@ -130,6 +130,24 @@ select,input{font:inherit;padding:12px 10px;border-radius:12px;border:1px solid 
 .score b{display:block;font-size:30px}
 .linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:4px}
 @media (prefers-reduced-motion:reduce){.center,.sc.flipin,.tc{transition:none;animation:none}#pop span.on{animation:none;opacity:1}}
+/* reações (só com 2 celulares): botão ao lado do Encerrar, bandeja de emojis e balões que sobem de quem reagiu */
+.tools{display:flex;gap:8px;align-items:center;justify-content:center}
+.reactbtn{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:800;padding:5px 12px 5px 10px;border-radius:999px;display:flex;align-items:center;gap:5px}
+.reactbtn b{font-size:18px;line-height:1}
+.reactbtn.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,33,140,.3)}
+.react-tray{position:fixed;z-index:71;left:0;top:0;display:grid;grid-template-columns:repeat(6,44px);gap:4px;padding:6px;border-radius:18px;
+  background:var(--solid,var(--panel));border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.react-tray button{width:44px;height:44px;font-size:26px;line-height:1;padding:0;background:transparent;border-radius:12px}
+.react-tray button:active{background:rgba(255,33,140,.18);transform:scale(.9)}
+.bubble{position:fixed;left:0;top:0;z-index:96;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;
+  animation:bubble 2.4s ease-out forwards;will-change:transform,opacity}
+.bubble b{font-size:46px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.bubble span{font-size:12px;font-weight:800;background:var(--solid,var(--panel));border:1px solid var(--line);padding:1px 8px;border-radius:999px;
+  max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes bubble{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}12%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.15)}
+  22%{transform:translate(var(--x),var(--y)) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + var(--dy))) scale(1)}}
+@media (prefers-reduced-motion:reduce){.bubble{animation:bubbleFade 2.4s linear forwards;transform:translate(var(--x),var(--y))}
+  @keyframes bubbleFade{0%,80%{opacity:1}100%{opacity:0}}}
 </style>
 <link rel="stylesheet" href="glass.css">
 </head>
@@ -140,11 +158,15 @@ select,input{font:inherit;padding:12px 10px;border-radius:12px;border:1px solid 
     <div class="status" id="status"></div>
     <div class="sc" id="card"></div>
     <div class="result" id="result"></div>
-    <button class="endbtn" id="endBtn">Encerrar partida</button>
+    <div class="tools">
+      <button class="reactbtn" id="reactBtn" aria-label="Mandar reação" aria-expanded="false" hidden><b>😀</b>Reagir</button>
+      <button class="endbtn" id="endBtn">Encerrar partida</button>
+    </div>
   </div>
   <section class="side bottom" id="side0"></section>
 </div>
 <div class="overlay on" id="overlay"></div>
+<div class="react-tray" id="reactTray" role="menu" aria-label="Reações" hidden></div>
 <div id="pop"><span></span></div>
 <div id="fx"></div>
 
@@ -446,6 +468,7 @@ function render(){
   const R = $('#result');
   R.textContent = S.phase === 'rated' ? `${RATES[S.last.n][0]} +${S.last.n}` : '';
   $('#endBtn').hidden = S.ended;
+  reactUI();
 }
 
 function flipCard(){ const c = $('#card'); c.classList.remove('flipin'); void c.offsetWidth; c.classList.add('flipin'); }
@@ -478,8 +501,8 @@ for (const dom of [0, 1]){
 $('#endBtn').onclick = () => { if (S) dispatch(online() ? ME : 0, {t: 'end'}); };
 
 // ================= Telas =================
-function overlay(html, kind){ $('#overlay').innerHTML = html; $('#overlay').classList.add('on'); OV = kind; }
-function hideOverlay(){ $('#overlay').classList.remove('on'); OV = null; }
+function overlay(html, kind){ $('#overlay').innerHTML = html; $('#overlay').classList.add('on'); OV = kind; reactUI(); }
+function hideOverlay(){ $('#overlay').classList.remove('on'); OV = null; reactUI(); }
 const LOGO = `<div class="logo"><img src="icons/icon.svg" alt="">QBAFO</div>`;
 
 function showEnd(){
@@ -567,9 +590,68 @@ const SFX = (() => {
       else if (n === 2){ tone(660, .15, 'triangle', .2); tone(880, .25, 'triangle', .2, .12); }
       else { [523, 659, 784, 1047].forEach((f, i) => tone(f, .2, 'square', .1, i * .09)); vib([60, 40, 120]); }
     },
-    join(){ [392, 523, 659].forEach((f, i) => tone(f, .18, 'triangle', .18, i * .1)); vib(80); }
+    join(){ [392, 523, 659].forEach((f, i) => tone(f, .18, 'triangle', .18, i * .1)); vib(80); },
+    react(){ tone(740, .07, 'sine', .12); tone(1110, .1, 'sine', .1, .06); }
   };
 })();
+
+// ================= Reações (só com 2 celulares) =================
+// Não valem ponto: as risadas continuam sendo dadas pelos botões de 0 a 3.
+// Vão pela rede só como número da lista (nada de texto livre).
+const REACOES = ['😂', '🤣', '😱', '😳', '🙄', '💀', '🔥', '🌶️', '😈', '🫦', '🍆', '🏳️‍🌈'];
+let reactAt = 0;
+function reactOK(){ return online() && !!S && !OV && !!NET; }
+function reactUI(){
+  const ok = reactOK();
+  $('#reactBtn').hidden = !ok;
+  if (!ok) closeTray();
+}
+function closeTray(){ $('#reactTray').hidden = true; $('#reactBtn').classList.remove('on'); $('#reactBtn').setAttribute('aria-expanded', 'false'); }
+$('#reactTray').innerHTML = REACOES.map((e, i) => `<button role="menuitem" data-e="${i}" aria-label="Reagir com ${e}">${e}</button>`).join('');
+$('#reactBtn').onclick = e => {
+  e.stopPropagation();
+  const t = $('#reactTray');
+  if (!t.hidden) return closeTray();
+  t.hidden = false;
+  $('#reactBtn').classList.add('on'); $('#reactBtn').setAttribute('aria-expanded', 'true');
+  // abre logo acima do botão, centralizada e sem sair da tela
+  const b = $('#reactBtn').getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
+  t.style.top = Math.max(8, b.top - h - 8) + 'px';
+};
+$('#reactTray').onclick = e => {
+  e.stopPropagation();
+  const b = e.target.closest('[data-e]');
+  if (!b) return;
+  sendReact(+b.dataset.e);
+  closeTray();
+};
+document.addEventListener('pointerdown', e => {
+  if (!$('#reactTray').hidden && !e.target.closest('#reactTray,#reactBtn')) closeTray();
+});
+addEventListener('resize', closeTray);
+function sendReact(i){
+  if (!reactOK() || Date.now() - reactAt < 600) return;   // segura a metralhadora de emojis
+  reactAt = Date.now();
+  showReact(ME, i);
+  NET.send({t: 'react', e: i});
+}
+// Balão com o emoji: o seu sobe da sua mão; o da outra pessoa desce do lado de cima
+function showReact(p, i){
+  if (!REACOES[i] || !sideEl(p)) return;
+  const r = sideEl(p).getBoundingClientRect(), meu = p === bottomP();
+  const x = Math.max(36, Math.min(innerWidth - 36, r.left + r.width / 2 + (Math.random() * 80 - 40)));
+  const y = meu ? Math.max(110, r.top + 10) : Math.min(innerHeight - 60, r.bottom + 70);
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = `<b>${REACOES[i]}</b>${p === ME ? '' : `<span>${esc(nm(p))}</span>`}`;
+  b.style.setProperty('--x', `calc(${x}px - 50%)`);
+  b.style.setProperty('--y', `calc(${y}px - 100%)`);
+  b.style.setProperty('--dy', meu ? '-90px' : '70px');
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 2500);
+  if (p !== ME) SFX.react();
+}
 
 // ================= Rede (modo 2 celulares) =================
 const PREFIXO = 'qbafo-jogo-';
@@ -670,6 +752,7 @@ function onHostData(conn, m){
     else { hideOverlay(); render(); }
     sync();
   } else if (m.t === 'act' && m.a) act(1, m.a);
+  else if (m.t === 'react' && S && m.e in REACOES && Date.now() - (NET.lastReact || 0) >= 500){ NET.lastReact = Date.now(); showReact(1, m.e); }
 }
 
 async function joinRoom(code, name){
@@ -707,6 +790,7 @@ function connectToHost(){
     NET.last = Date.now();
     if (m && m.t === 'state') applyState(m);
     else if (m && m.t === 'full') netError('Essa sala já tem dois jogadores.');
+    else if (m && m.t === 'react' && S && m.e in REACOES) showReact(0, m.e);
   });
   conn.on('close', () => { if (NET.conn === conn){ NET.conn = null; onDrop(); } });
 }

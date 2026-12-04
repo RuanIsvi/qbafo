@@ -3,6 +3,9 @@
 Cartas que completam frases, para 2 pessoas: num celular só (sem internet) ou cada um no seu (internet só para conectar).
 Conteúdo adulto: a entrada pede a data de nascimento e uma senha.
 
+## Reações (2 celulares)
+No modo online, o botão **😀 Reagir** (ao lado de Encerrar partida) abre 12 emojis. A reação aparece nos dois celulares, saindo do lado de quem mandou. Não vale ponto: as risadas continuam nos botões de 0 a 3.
+
 ## Arquivos
 - `index.html` – o jogo
 - `trancar.html` – ferramenta que tranca a lista de cartas com a senha (não contém cartas)
