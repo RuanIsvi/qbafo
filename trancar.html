@@ -89,12 +89,16 @@ function parseList(text){
     let s = false;
     if (line.startsWith('🌶️') || line.startsWith('🌶')){ s = true; line = line.replace(/^🌶️?\s*/u, ''); }
     if (!part){ errs.push(`Linha ${i + 1}: carta antes de [INÍCIO] ou [CONTINUAÇÃO]`); return; }
+    // temas opcionais no fim da linha: #sexo #rolo ...
+    let g = [];
+    const tm = line.match(/(\s+#[\p{L}-]+)+\s*$/u);
+    if (tm){ g = tm[0].trim().split(/\s+/).map(x => x.slice(1).toLowerCase()); line = line.slice(0, tm.index).trim(); }
     if (part === 'ini'){
       line = line.replace(/_{3,}/g, '___');
       const n = (line.match(/___/g) || []).length;
       if (n < 1 || n > 2) errs.push(`Linha ${i + 1}: carta de início precisa de 1 ou 2 lacunas (___), tem ${n}`);
-      else ini.push({t: line, n, s});
-    } else cont.push({t: line, s});
+      else ini.push(g.length ? {t: line, n, s, g} : {t: line, n, s});
+    } else cont.push(g.length ? {t: line, s, g} : {t: line, s});
   });
   if (!ini.length) errs.push('Nenhuma carta de início encontrada');
   if (!cont.length) errs.push('Nenhuma carta de continuação encontrada');

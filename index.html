@@ -61,6 +61,8 @@ a.btn.zap{background:#25D366;border-color:#25D366;color:#06301a}
 .ctrl{display:flex;gap:8px}
 .ctrl > *{flex:1}
 .go{background:var(--accent);color:#fff;font-weight:900;font-size:18px;padding:14px 8px;border-radius:16px}
+.ctrl .swap{flex:0 0 auto;padding:14px 14px;border-radius:16px;font-weight:800;font-size:15px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.ctrl .swap:disabled{opacity:.4}
 .rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .rate button{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px}
 .rate button b{font-size:30px;line-height:1}
@@ -220,19 +222,66 @@ function pools(){
   DECK.cont.forEach((c, i) => { if (S.spicy || !c.s) okC.push(i); });
   return {okI, okC};
 }
-function drawStart(){
-  if (!S.poolI.length) S.poolI = shuffle(pools().okI);
-  const i = S.poolI.pop(), c = DECK.ini[i];
-  return {id: i, t: c.t, n: c.n, s: !!c.s};
+// ---- Combinar cartas com a frase ----
+// Cada carta pode ter temas (#sexo #rolo #familia #orgulho #vida). Uma carta "combina" com a frase
+// se divide algum tema com ela; falas entre aspas combinam ainda melhor com lacunas entre aspas.
+const QUANTAS_COMBINAM = 3;     // mínimo de cartas que combinam na mão de quem vai completar (4 no escolha 2)
+const temQuote = (start, k) => /["“]\s*$/.test(start.t.split('___')[k]);
+function nota(card, start){
+  const g = card.g || [], sg = start.g || [];
+  if (!g.length || !sg.length) return 0;
+  let n = g.some(t => sg.includes(t)) ? 2 : 0;
+  if (n && /^["“]/.test(card.t) && [...Array(start.n).keys()].some(k => temQuote(start, k))) n++;
+  return n;
 }
-function drawCont(){
+const combina = (card, start) => nota(card, start) >= 2;
+const usaTemas = () => DECK.cont.some(c => c.g) && DECK.ini.some(c => c.g);
+function cardStart(i){ const c = DECK.ini[i]; return {id: i, t: c.t, n: c.n, s: !!c.s, g: c.g || null}; }
+function cardCont(i){ const c = DECK.cont[i]; return {id: i, t: c.t, s: !!c.s, g: c.g || null}; }
+
+function drawStart(hand){
+  if (!S.poolI.length) S.poolI = shuffle(pools().okI);
+  if (!usaTemas() || !hand || !hand.length) return cardStart(S.poolI.pop());
+  // olha algumas frases do topo e escolhe a que mais combina com a mão (com um pouco de sorte no meio)
+  const olhar = Math.min(5, S.poolI.length);
+  let best = -1, bestV = -1;
+  for (let k = 0; k < olhar; k++){
+    const pos = S.poolI.length - 1 - k, st = cardStart(S.poolI[pos]);
+    const v = hand.filter(c => combina(c, st)).length + Math.random() * 1.5;
+    if (v > bestV){ bestV = v; best = pos; }
+  }
+  return cardStart(S.poolI.splice(best, 1)[0]);
+}
+function drawContFit(start){
+  if (!S.poolC.length) drawCont(true);
+  for (let k = S.poolC.length - 1; k >= 0; k--){
+    if (combina(DECK.cont[S.poolC[k]], start)) return cardCont(S.poolC.splice(k, 1)[0]);
+  }
+  return null;
+}
+// garante que a mão de quem vai completar tenha algumas cartas que combinam com a frase
+function ajustarMao(p){
+  if (!usaTemas()) return;
+  const h = S.hands[p], st = S.start, meta = Math.min(QUANTAS_COMBINAM + st.n - 1, h.length);
+  let tem = h.filter(c => combina(c, st)).length;
+  const trocaveis = shuffle(h.filter(c => !combina(c, st)));
+  while (tem < meta && trocaveis.length){
+    const nova = drawContFit(st);
+    if (!nova) break;
+    const sai = trocaveis.pop();
+    h[h.indexOf(sai)] = nova;
+    S.poolC.unshift(sai.id);          // volta pro fundo do monte
+    tem++;
+  }
+}
+function drawCont(soEncher){
   if (!S.poolC.length){
     const inHand = new Set(S.hands.flat().map(c => c.id));
     S.poolC = shuffle(pools().okC.filter(i => !inHand.has(i)));
     if (!S.poolC.length) S.poolC = shuffle(pools().okC);
   }
-  const i = S.poolC.pop(), c = DECK.cont[i];
-  return {id: i, t: c.t, s: !!c.s};
+  if (soEncher) return null;
+  return cardCont(S.poolC.pop());
 }
 function deal(p){ for (let k = 0; k < MAO; k++) S.hands[p].push(drawCont()); }
 
@@ -245,14 +294,34 @@ function newMatch(opts){
   render();
 }
 function startTurn(){
-  S.start = drawStart();
-  S.played = []; S.last = null; S.revealed = false; S.turnId++;
+  S.played = []; S.last = null; S.revealed = false; S.swapped = false; S.turnId++;
   S.phase = 'pick';
   S.log = '';
+  if (S.hands[S.cur].length < 2){
+    deal(S.cur);
+    S.log = `Mão nova para ${nm(S.cur)}: +${MAO} cartas!`;
+  }
+  S.start = drawStart(S.hands[S.cur]);
   if (S.hands[S.cur].length < S.start.n){
     deal(S.cur);
     S.log = `Mão nova para ${nm(S.cur)}: +${MAO} cartas!`;
   }
+  ajustarMao(S.cur);
+}
+// Trocar: devolve a mão inteira ao monte e recebe MAO cartas novas, uma vez por vez
+function doSwap(p){
+  if (S.ended || S.phase !== 'pick' || p !== S.cur || S.swapped || S.ver === 'cega') return;
+  const velhas = S.hands[p].map(c => c.id);
+  S.hands[p] = [];
+  const st = S.start, meta = usaTemas() ? QUANTAS_COMBINAM + st.n - 1 : 0;
+  for (let k = 0; k < meta; k++){ const c = drawContFit(st); if (c) S.hands[p].push(c); }
+  while (S.hands[p].length < MAO) S.hands[p].push(drawCont());
+  shuffle(S.hands[p]);
+  S.poolC.unshift(...velhas);
+  S.swapped = true;
+  S.log = `${nm(p)} trocou as cartas`;
+  fx('sfx', 'reveal');
+  render();
 }
 function doPlay(p, ids){
   if (S.ended || S.phase !== 'pick' || p !== S.cur || !Array.isArray(ids) || ids.length !== S.start.n) return;
@@ -282,6 +351,7 @@ function act(p, a){
   if (!S) return;
   if (a.t === 'play') doPlay(p, a.ids);
   else if (a.t === 'rate') doRate(p, a.n);
+  else if (a.t === 'swap') doSwap(p);
   else if (a.t === 'end'){ S.ended = true; render(); showEnd(); }
   else if (a.t === 'resume'){ S.ended = false; hideOverlay(); render(); }
   else if (a.t === 'again'){ G.starter = next(G.starter); const o = {ver: S.ver, spicy: S.spicy}; newMatch(o); }
@@ -328,8 +398,9 @@ function renderSide(p){
     const label = S.ver === 'cega'
       ? (SEL.length === need ? 'Revelar! 🙈' : `Toque em ${need === 2 ? '2 cartas' : '1 carta'} às cegas`)
       : (SEL.length === need ? 'Completar! ✨' : `Escolha ${need === 2 ? '2 cartas (na ordem)' : '1 carta'}`);
+    const swap = mode === 'pick' ? `<button class="swap" data-act="swap" ${S.swapped ? 'disabled' : ''}>🔄 ${S.swapped ? 'Trocou' : 'Trocar'}</button>` : '';
     body = `<div class="hand-wrap"><div class="hand">${handHTML(p, mode)}</div>${veil}</div>
-      <div class="ctrl"><button class="go" data-act="play" ${SEL.length === need ? '' : 'disabled'}>${label}</button></div>`;
+      <div class="ctrl">${swap}<button class="go" data-act="play" ${SEL.length === need ? '' : 'disabled'}>${label}</button></div>`;
   } else if (mine && judging){
     body = `<div class="rate">${RATES.map(([e, t], i) => `<button class="r${i}" data-act="rate" data-n="${i}"><b>${e}</b>${t} · ${i}</button>`).join('')}</div>`;
   } else if (online() && mine && S.ver === 'ver'){
@@ -374,6 +445,7 @@ for (const dom of [0, 1]){
       if (a === 'reveal') dispatch(p, {t: 'reveal'});
       else if (a === 'play'){ const ids = SEL.slice(); SEL = []; dispatch(p, {t: 'play', ids}); }
       else if (a === 'rate') dispatch(p, {t: 'rate', n: +b.dataset.n});
+      else if (a === 'swap'){ SEL = []; dispatch(p, {t: 'swap'}); }
       return;
     }
     const c = e.target.closest('.tc.pick');
