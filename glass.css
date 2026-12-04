@@ -1,0 +1,111 @@
+/* Visual de vidro (glassmorphism) com as cores do orgulho.
+   Carregado depois do estilo de cada página: só troca a aparência, não mexe no jogo.
+   Mesmo arquivo no Orgulho de Sobra e no QBAFO. */
+
+:root{
+  --bg:#120e1c;
+  --solid:#241d33;                      /* painel opaco, para fundos que não podem deixar a cor vazar */
+  --panel:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.16);
+  --hi:rgba(255,255,255,.22);           /* reflexo na borda de cima do vidro */
+  --shadow:0 10px 30px rgba(6,3,14,.35);
+  --veil:rgba(18,14,28,.62);
+  --aurora-a:.85;
+}
+:root[data-theme="light"]{
+  --bg:#f4eefb;
+  --solid:#ffffff;
+  --panel:rgba(255,255,255,.52);
+  --line:rgba(255,255,255,.85);
+  --hi:rgba(255,255,255,.95);
+  --shadow:0 10px 30px rgba(80,50,120,.14);
+  --veil:rgba(246,242,251,.7);
+  --aurora-a:.6;
+}
+
+/* fundo: manchas desfocadas com as cores das bandeiras, paradas atrás de tudo */
+html{background:var(--bg)}
+html,body{background-color:var(--bg)}
+body{background:transparent !important}
+body::before{
+  content:'';position:fixed;inset:-12%;z-index:-1;pointer-events:none;opacity:var(--aurora-a);
+  background:
+    radial-gradient(closest-side at 18% 14%,#E40303,transparent),
+    radial-gradient(closest-side at 50% 6%,#FF8C00,transparent),
+    radial-gradient(closest-side at 84% 16%,#FFED00,transparent),
+    radial-gradient(closest-side at 88% 48%,#008026,transparent),
+    radial-gradient(closest-side at 78% 84%,#24408E,transparent),
+    radial-gradient(closest-side at 46% 94%,#732982,transparent),
+    radial-gradient(closest-side at 12% 82%,#FF218C,transparent),
+    radial-gradient(closest-side at 8% 48%,#5BCEFA,transparent),
+    radial-gradient(closest-side at 50% 50%,#F5A9B8,transparent);
+  background-size:70% 60%,65% 55%,70% 60%,70% 60%,75% 65%,70% 60%,75% 65%,70% 60%,55% 45%;
+  background-repeat:no-repeat;
+  background-position:0 0,50% 0,100% 0,100% 50%,100% 100%,50% 100%,0 100%,0 50%,50% 50%;
+  filter:blur(48px) saturate(1.25);
+  animation:aurora 28s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes aurora{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  50%{transform:translate3d(3%,-2%,0) rotate(8deg) scale(1.06)}
+  100%{transform:translate3d(-3%,2%,0) rotate(-6deg) scale(1.02)}
+}
+
+/* superfícies de vidro: cartões do menu, botões, placares, caixas de texto */
+.game,.themes,div.score,.btn:not(.primary):not(.warn):not(.zap),.rules,.warn18,.score div,.pl,.slot,
+.side-head .sc,.suitbadge,.head .pts,.head .tot,.hint:not(#hint),.list span,.pass-btn,.rate button:not(.r3),
+.ctrl .swap,.side-btn:not(.sobra):not(.draw),main > section,input,select,#ptr{
+  background:var(--panel) !important;
+  border-color:var(--line) !important;
+  box-shadow:inset 0 1px 0 var(--hi),var(--shadow);
+}
+.score:has(> div){background:transparent !important;box-shadow:none !important;border:0}
+.slot,.list span,.side-head .sc,.head .pts,.head .tot,input,select{box-shadow:inset 0 1px 0 var(--hi)}
+
+/* desfoque de verdade só nas superfícies grandes (o fundo já é desfocado, e isso poupa a bateria) */
+.game,.rules,.warn18,.pl,main > section,.score div{
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+}
+.game{border-radius:22px}
+.game .ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.25)}
+
+/* telas por cima do jogo (início, salas, fim) e janelas: vidro fosco sobre a mesa */
+.overlay{
+  background:var(--veil) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+}
+.modal{
+  background:rgba(10,8,16,.45) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+}
+:root[data-theme="light"] .modal{background:rgba(246,242,251,.55) !important}
+.reveal{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* o que tem moldura colorida mantém o miolo opaco, para a bandeira não vazar por dentro */
+.card .in{background:var(--solid) !important}
+.ring span{background:var(--solid)}
+
+/* botões de destaque: brilho de vidro por cima da cor */
+.btn.primary,.go,.go-btn,.ok-btn,.no-btn,.rate button.r3,.side-btn.draw,.themes button.on{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(255,33,140,.28);
+}
+.themes button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(255,33,140,.3)}
+
+/* faixa e selos com um leve brilho */
+.stripe{box-shadow:0 0 18px rgba(255,33,140,.35)}
+.tag,.stackbadge,.badge18{box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* lado da vez: vidro tingido */
+.side.active,.side.act,.side.answer{
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+
+/* sem suporte a desfoque: painéis mais opacos para manter a leitura */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--panel:rgba(36,29,51,.82)}
+  :root[data-theme="light"]{--panel:rgba(255,255,255,.86)}
+  .overlay{background:rgba(18,14,28,.92) !important}
+  :root[data-theme="light"] .overlay{background:rgba(246,242,251,.94) !important}
+}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
