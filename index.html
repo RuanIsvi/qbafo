@@ -195,15 +195,31 @@ function adapt(txt, before, after){
   if (/^\s*\./.test(after) && /\.$/.test(txt)) txt = txt.slice(0, -1);
   return txt;
 }
+// junta preposição + artigo quando a lacuna vem logo depois de "de", "em", "por" ou "pra": de + o = do, em + um = num...
+const CONTRAI = {
+  de: {o: 'do', a: 'da', os: 'dos', as: 'das'},
+  em: {o: 'no', a: 'na', os: 'nos', as: 'nas', um: 'num', uma: 'numa', uns: 'nuns', umas: 'numas'},
+  por: {o: 'pelo', a: 'pela', os: 'pelos', as: 'pelas'},
+  pra: {o: 'pro', a: 'pra', os: 'pros', as: 'pras'},
+  para: {o: 'pro', a: 'pra', os: 'pros', as: 'pras'}
+};
+function contrair(antes, txt){
+  const m = antes.match(/(^|\s)(de|em|por|pra|para)\s$/i), a = txt.match(/^(o|a|os|as|um|uma|uns|umas)(?=\s)/);
+  if (!m || !a) return [antes, txt];
+  const j = CONTRAI[m[2].toLowerCase()][a[1]];
+  if (!j) return [antes, txt];
+  return [antes.slice(0, antes.length - m[2].length - 1), j + txt.slice(a[1].length)];
+}
 function phraseHTML(start, played){
   const parts = start.t.split('___');
   let h = '';
   parts.forEach((part, i) => {
-    h += esc(part);
-    if (i < parts.length - 1){
-      const c = played && played[i];
-      h += c ? `<span class="fill">${esc(adapt(c.t, part, parts[i + 1]))}</span>` : '<span class="blank"></span>';
-    }
+    let antes = part;
+    const c = i < parts.length - 1 && played && played[i];
+    let fill = c ? adapt(c.t, part, parts[i + 1]) : null;
+    if (fill) [antes, fill] = contrair(antes, fill);
+    h += esc(antes);
+    if (i < parts.length - 1) h += fill ? `<span class="fill">${esc(fill)}</span>` : '<span class="blank"></span>';
   });
   return h;
 }
