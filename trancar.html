@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trancar cartas · QBAFO</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#16121f;--panel:#241d33;--line:#3a2f52;--ink:#f4f0fa;--muted:#a99fbd;--accent:#ff218c;--ok:#1fbf6a;--bad:#ff4d4d}
+@media (prefers-color-scheme: light){:root{--bg:#f6f2fb;--panel:#fff;--line:#d9cfe8;--ink:#1e1830;--muted:#6b5f82}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:24px}
+.sub{color:var(--muted);font-size:14px;margin-top:-8px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:16px}
+label{font-size:14px;font-weight:700}
+input[type=password],input[type=text]{font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=file]{font:inherit;color:var(--muted)}
+button{font:inherit;font-weight:800;padding:13px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+button.sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.msg{font-size:14px;line-height:1.45;min-height:20px}
+.ok{color:var(--ok)} .bad{color:var(--bad)} .muted{color:var(--muted)}
+.meter{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .2s,background .2s}
+.row{display:flex;gap:8px;align-items:center;font-size:14px}
+ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>🔒 Trancar cartas</h1>
+  <div class="sub">QBAFO · tudo acontece neste aparelho, nada é enviado para a internet.</div>
+
+  <section>
+    <h2>1. Lista de cartas</h2>
+    <input type="file" id="list" accept=".txt,text/plain">
+    <div class="msg" id="listMsg">Escolha o arquivo <b>cartas-qbafo.txt</b>.</div>
+  </section>
+
+  <section>
+    <h2>2. Senha</h2>
+    <label for="p1">Senha</label>
+    <input type="password" id="p1" autocomplete="new-password">
+    <div class="meter"><i id="bar"></i></div>
+    <div class="msg muted" id="strength">Dica: três ou quatro palavras sem relação, como glitter-boleto-sauna.</div>
+    <label for="p2">Repita a senha</label>
+    <input type="password" id="p2" autocomplete="new-password">
+    <div class="row"><input type="checkbox" id="show"><label for="show" style="font-weight:400">Mostrar senha</label></div>
+  </section>
+
+  <section>
+    <h2>3. Gerar</h2>
+    <button id="gen" disabled>Gerar arquivo trancado</button>
+    <div class="msg" id="genMsg"></div>
+  </section>
+
+  <section>
+    <h2>Testar um arquivo trancado</h2>
+    <input type="file" id="enc" accept=".trancado,.json,application/json">
+    <input type="password" id="tp" placeholder="Senha">
+    <button class="sec" id="test">Abrir</button>
+    <div class="msg" id="testMsg"></div>
+  </section>
+</main>
+
+<script>
+// Formato do arquivo trancado (o jogo lê exatamente isto):
+// {app:'qbafo', v:1, kdf:'PBKDF2-SHA256', iter, salt, iv, data}  ·  salt/iv/data em base64
+// data = AES-GCM 256 do JSON {ini:[{t, n, s}], cont:[{t, s}]}  (t = texto, n = lacunas, s = apimentada)
+const ITER = 600000;
+const $ = s => document.querySelector(s);
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let deck = null;
+
+function parseList(text){
+  const ini = [], cont = [], errs = [];
+  let part = null;
+  text.replace(/\r/g, '').split('\n').forEach((raw, i) => {
+    let line = raw.trim();
+    if (!line || line.startsWith('#')) return;
+    const up = line.toUpperCase();
+    if (up === '[INÍCIO]' || up === '[INICIO]'){ part = 'ini'; return; }
+    if (up === '[CONTINUAÇÃO]' || up === '[CONTINUACAO]'){ part = 'cont'; return; }
+    let s = false;
+    if (line.startsWith('🌶️') || line.startsWith('🌶')){ s = true; line = line.replace(/^🌶️?\s*/u, ''); }
+    if (!part){ errs.push(`Linha ${i + 1}: carta antes de [INÍCIO] ou [CONTINUAÇÃO]`); return; }
+    if (part === 'ini'){
+      line = line.replace(/_{3,}/g, '___');
+      const n = (line.match(/___/g) || []).length;
+      if (n < 1 || n > 2) errs.push(`Linha ${i + 1}: carta de início precisa de 1 ou 2 lacunas (___), tem ${n}`);
+      else ini.push({t: line, n, s});
+    } else cont.push({t: line, s});
+  });
+  if (!ini.length) errs.push('Nenhuma carta de início encontrada');
+  if (!cont.length) errs.push('Nenhuma carta de continuação encontrada');
+  return {ini, cont, errs};
+}
+
+$('#list').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = parseList(await f.text());
+  const m = $('#listMsg');
+  if (r.errs.length){
+    deck = null;
+    m.className = 'msg bad';
+    m.innerHTML = 'Corrija antes de continuar:<ul>' + r.errs.slice(0, 8).map(x => `<li>${x.replace(/</g, '&lt;')}</li>`).join('') + '</ul>';
+  } else {
+    deck = {ini: r.ini, cont: r.cont};
+    const e2 = r.ini.filter(x => x.n === 2).length, sp = r.ini.filter(x => x.s).length + r.cont.filter(x => x.s).length;
+    m.className = 'msg ok';
+    m.textContent = `✓ ${r.ini.length} cartas de início (${e2} de escolha 2) · ${r.cont.length} de continuação · ${sp} apimentadas 🌶️`;
+  }
+  check();
+};
+
+function strength(p){
+  let sc = 0;
+  if (p.length >= 10) sc++; if (p.length >= 14) sc++; if (p.length >= 18) sc++;
+  if (/[^a-zA-Z]/.test(p)) sc++;
+  if (/(.)\1{3,}/.test(p) || /^(123|senha|password|qwerty)/i.test(p)) sc = 0;
+  return Math.min(sc, 4);
+}
+function check(){
+  const p1 = $('#p1').value, p2 = $('#p2').value, sc = strength(p1);
+  const bar = $('#bar');
+  bar.style.width = (p1 ? 10 + sc * 22.5 : 0) + '%';
+  bar.style.background = sc >= 3 ? 'var(--ok)' : sc === 2 ? '#ffb020' : 'var(--bad)';
+  const st = $('#strength');
+  if (!p1){ st.className = 'msg muted'; st.textContent = 'Dica: três ou quatro palavras sem relação, como glitter-boleto-sauna.'; }
+  else if (p1.length < 10){ st.className = 'msg bad'; st.textContent = 'Use pelo menos 10 caracteres.'; }
+  else if (sc < 2){ st.className = 'msg bad'; st.textContent = 'Fraca: aumente ou misture palavras.'; }
+  else { st.className = 'msg ok'; st.textContent = sc >= 3 ? 'Força: boa ✓' : 'Força: razoável'; }
+  if (p2 && p1 !== p2){ $('#genMsg').className = 'msg bad'; $('#genMsg').textContent = 'As senhas não são iguais.'; }
+  else if ($('#genMsg').textContent === 'As senhas não são iguais.') $('#genMsg').textContent = '';
+  $('#gen').disabled = !(deck && p1.length >= 10 && sc >= 2 && p1 === p2);
+}
+['#p1', '#p2'].forEach(s => $(s).oninput = check);
+$('#show').onchange = e => ['#p1', '#p2', '#tp'].forEach(s => $(s).type = e.target.checked ? 'text' : 'password');
+
+async function keyFrom(pass, salt){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ITER}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+
+$('#gen').onclick = async () => {
+  const m = $('#genMsg'); m.className = 'msg muted'; m.textContent = 'Trancando…';
+  $('#gen').disabled = true;
+  try {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await keyFrom($('#p1').value, salt);
+    const data = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, new TextEncoder().encode(JSON.stringify(deck)));
+    const out = JSON.stringify({app: 'qbafo', v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: b64(salt), iv: b64(iv), data: b64(data)});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([out], {type: 'application/json'}));
+    a.download = 'cartas.trancado';
+    document.body.appendChild(a); a.click(); a.remove();
+    m.className = 'msg ok';
+    m.innerHTML = '✓ Baixado: <b>cartas.trancado</b>. Confira abaixo com o botão Abrir antes de subir no GitHub.';
+  } catch (e){ m.className = 'msg bad'; m.textContent = 'Não consegui trancar: ' + e.message; }
+  check();
+};
+
+$('#test').onclick = async () => {
+  const m = $('#testMsg'), f = $('#enc').files[0];
+  if (!f){ m.className = 'msg bad'; m.textContent = 'Escolha um arquivo .trancado.'; return; }
+  m.className = 'msg muted'; m.textContent = 'Abrindo…';
+  try {
+    const box = JSON.parse(await f.text());
+    if (box.app !== 'qbafo') throw new Error('formato');
+    const key = await keyFrom($('#tp').value, unb64(box.salt));
+    const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(box.iv)}, key, unb64(box.data));
+    const d = JSON.parse(new TextDecoder().decode(plain));
+    m.className = 'msg ok';
+    m.textContent = `✓ Abriu! ${d.ini.length} cartas de início e ${d.cont.length} de continuação.`;
+  } catch (e){
+    m.className = 'msg bad';
+    m.textContent = e.message === 'formato' ? 'Esse arquivo não é um arquivo trancado do QBAFO.' : 'Senha incorreta (ou arquivo corrompido).';
+  }
+};
+</script>
+</body>
+</html>
