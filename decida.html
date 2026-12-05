@@ -59,7 +59,7 @@ a.btn.zap{background:#25D366;border-color:#25D366;color:#06301a}
 .dc.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--ink),0 8px 18px rgba(0,0,0,.45)}
 
 /* cartas de nome (brancas) */
-.nc{width:104px;height:136px;flex:none;border-radius:12px;padding:12px 8px 20px;position:relative;background:#fff;border:2px solid #d8d3e2;color:#1a1a1a;
+.nc{width:98px;height:124px;flex:none;border-radius:12px;padding:12px 8px 20px;position:relative;background:#fff;border:2px solid #d8d3e2;color:#1a1a1a;
   font-size:15px;font-weight:800;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
 .nc small{position:absolute;bottom:6px;left:0;right:0;font-size:10px;font-weight:700;color:#8a8399;letter-spacing:.3px}
 .nc.pick{cursor:pointer}
@@ -77,19 +77,50 @@ a.btn.zap{background:#25D366;border-color:#25D366;color:#06301a}
 :root[data-theme="light"] .tox{color:#5c7a00}
 
 /* centro */
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .45s ease;min-height:0;padding:4px 8px;overflow:hidden}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:transform .45s ease;min-height:0;padding:4px 8px;overflow:hidden}
 .center.flip{transform:rotate(180deg)}
 .status{font-size:14px;font-weight:700;color:var(--muted);text-align:center}
 .table{display:flex;gap:14px;align-items:center;justify-content:center}
-.table .dc{width:112px;height:156px;font-size:18px;border-width:4px;cursor:default}
-.table .dc b{font-size:46px}
-.table .nc{width:124px;height:156px;font-size:19px;border-width:3px}
+.table .dc{width:92px;height:126px;font-size:16px;border-width:4px;cursor:default}
+.table .dc b{font-size:38px}
+.table .nc{width:108px;height:126px;font-size:17px;border-width:3px}
 .table .nc.preview,.table .dc.preview{opacity:.75}
 .slot{border:3px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:34px;font-weight:900}
-.table .slot.d{width:112px;height:156px}
-.table .slot.n{width:124px;height:156px}
+.table .slot.d{width:92px;height:126px}
+.table .slot.n{width:108px;height:126px}
+.table.alvo .slot{border-color:var(--accent);background:rgba(255,33,140,.12);color:var(--accent)}
+/* arrastar: a carta sai da mão e voa até a mesa */
+.dc.pick,.nc.pick{touch-action:pan-x}
+.voando{position:fixed !important;left:0;top:0;margin:0;z-index:90;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.5) !important;transition:none !important}
+.puxada{opacity:.18}
+/* decisões tomadas na rodada */
+.board{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 10px 8px}
+.board .bt{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;text-align:center}
+.bgrid{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr);gap:3px 6px;align-items:center}
+.bn{font-size:12px;font-weight:800;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk{font-size:16px;text-align:center;line-height:1}
+.cell{font-size:13px;font-weight:700;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 4px;border-radius:8px;min-height:21px}
+.cell.on{color:var(--ink);background:rgba(127,127,127,.12)}
+.cell.new{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:var(--accent);color:#fff}100%{}}
+/* celulares de tela baixa: tudo mais compacto para o quadro caber */
+@media (max-height:760px){
+  .center{gap:6px}
+  .who{display:none}
+  .phrase{font-size:19px;min-height:24px}
+  .table{gap:10px}
+  .table .dc,.table .slot.d{width:70px;height:96px}.table .dc{font-size:13px}.table .dc b{font-size:28px}
+  .table .nc,.table .slot.n{width:86px;height:96px}.table .nc{font-size:14px;padding:8px 6px 16px}
+  .hand{padding:12px 8px 4px}
+  .dc{width:64px;height:88px}.dc b{font-size:26px}
+  .nc{width:88px;height:104px;font-size:14px}
+  .go{padding:11px 8px;font-size:16px}.ctrl .swap{padding:11px 12px}
+  .board{padding:5px 8px 6px}.board .bt{margin-bottom:2px}
+  .bgrid{gap:2px 6px}.cell{min-height:18px;padding:1px 4px;font-size:12px}.bk{font-size:14px}
+  .side{padding:6px 6px 8px;gap:6px}.wait{min-height:28px}
+}
 .plus{font-size:24px;font-weight:900;color:var(--muted)}
-.phrase{font-size:26px;font-weight:900;text-align:center;line-height:1.2;min-height:32px;max-width:340px}
+.phrase{font-size:23px;font-weight:900;text-align:center;line-height:1.2;min-height:32px;max-width:340px}
 .phrase .v{padding:0 2px}
 .phrase .v.caso{color:#B98AE6}.phrase .v.transo{color:#FF4B3E}.phrase .v.mato{color:var(--ink)}.phrase .v.beijo{color:#FF6FB0}
 .who{font-size:13px;color:var(--muted);font-weight:700;margin-top:-8px;text-align:center}
@@ -184,8 +215,9 @@ select,input{font:inherit;padding:12px 10px;border-radius:12px;border:1px solid 
     <div class="table" id="table"></div>
     <div class="phrase" id="phrase"></div>
     <div class="who" id="who"></div>
+    <div class="board" id="board"></div>
     <div class="tools">
-      <button class="nextbtn" id="nextBtn" hidden>Próxima ▶</button>
+      <button class="nextbtn" id="nextBtn" hidden>Nova rodada ▶</button>
       <button class="reactbtn" id="reactBtn" aria-label="Mandar reação" aria-expanded="false" hidden><b>😀</b>Reagir</button>
       <button class="endbtn" id="endBtn">Encerrar partida</button>
     </div>
@@ -200,8 +232,10 @@ select,input{font:inherit;padding:12px 10px;border-radius:12px;border:1px solid 
 <script>
 // ================= DECIDA: Caso, Mato, Transo ou Beijo =================
 // Um joga uma carta de decisão; em seguida o outro joga uma carta branca com um nome.
-// A vez alterna. Sem pontos: no fim aparece o histórico de quem casou, transou, matou e beijou quem.
+// A vez alterna. A rodada só termina quando os dois jogaram as 4 decisões (8 jogadas);
+// o quadro "Decisões tomadas" vai sendo preenchido na mesa. Sem pontos.
 const MAO = 5;                  // cartas brancas na mão
+const PAUSA = 2600;             // tempo mostrando a decisão antes da próxima vez
 const NOME_MAX = 30;            // tamanho máximo de um nome escrito no modo tóxico
 const LEMBRAR_DIAS = 30;
 const ITER = 600000;
@@ -247,7 +281,7 @@ const sideEl = p => $(p === bottomP() ? '#side0' : '#side1');
 const sideP = dom => dom === 0 ? bottomP() : next(bottomP());
 const namer = () => next(S.cur);                         // quem joga a carta branca
 const actor = () => S.phase === 'nome' ? namer() : S.cur;
-const flipView = () => !online() && S && actor() === 1;
+const flipView = () => !online() && S && S.phase !== 'fim' && actor() === 1;
 const nm = p => G.names[p];
 
 // ================= Efeitos sincronizados =================
@@ -271,8 +305,8 @@ function drawName(){
 function fill(p){ if (S.tox) return; while (S.hands[p].length < MAO) S.hands[p].push(drawName()); }
 
 function newMatch(opts){
-  S = {cats: opts.cats, tox: !!opts.tox, cur: G.starter, phase: 'decide', dec: [TIPOS.slice(), TIPOS.slice()],
-       hands: [[], []], pool: [], d: null, n: null, hist: [], round: 0, turnId: 0, ended: false, swapped: false, log: ''};
+  S = {cats: opts.cats, tox: !!opts.tox, cur: G.starter, rodStarter: G.starter, rnd: 1, phase: 'decide', dec: [TIPOS.slice(), TIPOS.slice()],
+       hands: [[], []], pool: [], d: null, n: null, hist: [], total: 0, turnId: 0, ended: false, swapped: false, log: ''};
   fill(0); fill(1);
   startTurn();
   hideOverlay();
@@ -280,7 +314,18 @@ function newMatch(opts){
 }
 function startTurn(){
   S.d = null; S.n = null; S.swapped = false; S.turnId++; S.phase = 'decide'; S.log = '';
-  if (!S.dec[S.cur].length){ S.dec[S.cur] = TIPOS.slice(); S.log = `${nm(S.cur)} pegou as 4 decisões de volta`; }
+}
+// depois de mostrar a decisão: passa a vez, ou fecha a rodada quando todas as cartas de decisão foram jogadas
+function avancar(){
+  if (!S.dec[0].length && !S.dec[1].length){
+    S.phase = 'fim';
+    fx('sfx', 'caso'); fx('pop', `Rodada ${S.rnd} completa!`, '#A874DC'); fx('confetti');
+  } else {
+    S.cur = next(S.cur);
+    if (!S.dec[S.cur].length) S.cur = next(S.cur);
+    startTurn();
+  }
+  render(); sync();
 }
 function doDecide(p, k){
   if (S.ended || S.phase !== 'decide' || p !== S.cur || !S.dec[p].includes(k)) return;
@@ -303,13 +348,15 @@ function doName(p, a){
     fill(p);
   }
   S.n = card; S.phase = 'show';
-  S.hist.push({p: S.cur, d: S.d, n: card.n});
-  S.round++;
+  S.hist.push({p: S.cur, d: S.d, n: card.n, r: S.rnd});
+  S.total++;
   const D = DEC[S.d];
   fx('flip'); fx('sfx', S.d);
   fx('pop', `${D.e} ${D.t}!`, D.cor === '#111111' ? '#555' : D.cor);
   if (S.d === 'caso') fx('confetti');
   render();
+  const id = S.turnId;
+  setTimeout(() => { if (S && S.turnId === id && S.phase === 'show') avancar(); }, PAUSA);
 }
 function doSwap(p){
   if (S.ended || S.tox || S.phase !== 'nome' || p !== namer() || S.swapped) return;
@@ -327,7 +374,14 @@ function act(p, a){
   if (a.t === 'decide') doDecide(p, a.k);
   else if (a.t === 'name') doName(p, a);
   else if (a.t === 'swap') doSwap(p);
-  else if (a.t === 'next'){ if (S.phase === 'show' && a.id === S.turnId){ S.cur = next(S.cur); startTurn(); render(); } }
+  else if (a.t === 'next'){
+    if (S.phase === 'fim' && a.id === S.turnId){
+      S.rnd++; S.dec = [TIPOS.slice(), TIPOS.slice()];
+      S.rodStarter = next(S.rodStarter); S.cur = S.rodStarter;
+      startTurn(); S.log = `Rodada ${S.rnd} · começa ${nm(S.cur)}`;
+      fx('sfx', 'reveal'); render();
+    }
+  }
   else if (a.t === 'end'){ S.ended = true; render(); showEnd(); }
   else if (a.t === 'resume'){ S.ended = false; hideOverlay(); render(); }
   else if (a.t === 'again'){ G.starter = next(G.starter); newMatch({cats: S.cats, tox: S.tox}); }
@@ -354,7 +408,7 @@ function renderSide(p){
   if (mine && deciding){
     const cards = TIPOS.map(k => S.dec[p].includes(k) ? decHTML(k, 'pick' + (SELD === k ? ' sel' : '')) : decHTML(k, 'used')).join('');
     body = `<div class="hand-wrap"><div class="hand dec">${cards}</div></div>
-      <div class="ctrl"><button class="go" data-act="decide" ${SELD ? '' : 'disabled'}>${SELD ? `Jogar ${DEC[SELD].t} ${DEC[SELD].e}` : 'Escolha sua decisão'}</button></div>`;
+      <div class="ctrl"><button class="go" data-act="decide" ${SELD ? '' : 'disabled'}>${SELD ? `Jogar ${DEC[SELD].t} ${DEC[SELD].e}` : 'Puxe uma decisão para a mesa ↑'}</button></div>`;
   } else if (mine && naming && S.tox){
     body = `<div class="write">
       <div class="tox">☢️ MODO TÓXICO · escreva o nome na carta branca</div>
@@ -364,11 +418,11 @@ function renderSide(p){
     const cards = S.hands[p].map(c => ncHTML(c, 'pick' + (SELN === c.id ? ' sel' : ''))).join('');
     body = `<div class="hand-wrap"><div class="hand">${cards}</div></div>
       <div class="ctrl"><button class="swap" data-act="swap" ${S.swapped ? 'disabled' : ''}>🔄 ${S.swapped ? 'Trocou' : 'Trocar'}</button>
-      <button class="go" data-act="name" ${SELN !== null ? '' : 'disabled'}>${SELN !== null ? 'Jogar nome ✨' : 'Escolha um nome'}</button></div>`;
+      <button class="go" data-act="name" ${SELN !== null ? '' : 'disabled'}>${SELN !== null ? 'Jogar nome ✨' : 'Puxe um nome para a mesa ↑'}</button></div>`;
   } else {
     const msg = !mine ? '' : (S.phase === 'decide' ? `${esc(nm(S.cur))} está decidindo…` : S.phase === 'nome' ? `${esc(nm(namer()))} está ${S.tox ? 'escrevendo' : 'escolhendo'} o nome…` : '');
     const restantes = S.dec[p].length;
-    body = `<div class="wait"><span>${restantes} decis${restantes === 1 ? 'ão' : 'ões'} na mão${msg ? ' · ' + msg : ''}</span></div>`;
+    body = `<div class="wait"><span>${restantes ? `${restantes} decis${restantes === 1 ? 'ão' : 'ões'} na mão` : 'Jogou todas as decisões'}${msg ? ' · ' + msg : ''}</span></div>`;
   }
   // no modo tóxico, não refaz a caixa de texto enquanto a pessoa digita
   const inp = el.querySelector('.write input');
@@ -388,9 +442,10 @@ function render(){
   $('#app').classList.toggle('online', online());
   for (let p = 0; p < N; p++) renderSide(p);
   $('#center').classList.toggle('flip', flipView());
-  const st = S.phase === 'decide' ? `Vez de ${nm(S.cur)} decidir`
+  const st = S.phase === 'decide' ? `Rodada ${S.rnd} · vez de ${nm(S.cur)} decidir`
     : S.phase === 'nome' ? `${nm(namer())}, ${S.tox ? 'escreva' : 'jogue'} um nome!`
-    : `Rodada ${S.round}`;
+    : S.phase === 'fim' ? `Rodada ${S.rnd} completa! 🎉 Todas as cartas foram jogadas`
+    : `Rodada ${S.rnd} · ${nm(S.cur)} decidiu!`;
   $('#status').textContent = S.log && S.phase === 'decide' ? S.log : st;
 
   // mesa: carta de decisão + carta branca (com prévia só para quem está escolhendo)
@@ -407,16 +462,29 @@ function render(){
     (n ? ncHTML(n, (prev ? 'preview' : '') + (S.phase === 'show' ? ' shown' : '')) : `<div class="slot n">${S.tox ? '☢️' : '?'}</div>`);
   tb.dataset.key = key;
   const ph = $('#phrase'), who = $('#who');
-  if (S.phase === 'show'){
+  if (S.phase === 'fim'){ ph.innerHTML = ''; who.textContent = ''; }
+  else if (S.phase === 'show'){
     ph.innerHTML = `<span class="v ${S.d}">${DEC[S.d].frase}</span> ${esc(S.n.n)}!`;
     who.textContent = `— ${nm(S.cur)} ${DEC[S.d].fez} ${S.n.n}`;
   } else if (S.phase === 'nome'){
     ph.innerHTML = `<span class="v ${S.d}">${DEC[S.d].frase}</span> ___`;
     who.textContent = `Decisão de ${nm(S.cur)}`;
   } else { ph.innerHTML = ''; who.textContent = ''; }
-  $('#nextBtn').hidden = S.phase !== 'show' || S.ended;
+  $('#board').innerHTML = boardHTML();
+  $('#table').hidden = S.phase === 'fim';
+  $('#nextBtn').hidden = S.phase !== 'fim' || S.ended;
   $('#endBtn').hidden = S.ended;
   reactUI();
+}
+function boardHTML(){
+  const h = S.hist.filter(x => x.r === S.rnd), ult = S.phase === 'show' ? h[h.length - 1] : null;
+  const cell = (p, k) => {
+    const x = h.find(y => y.p === p && y.d === k);
+    return `<div class="cell ${x ? 'on' : ''} ${x && x === ult ? 'new' : ''}">${x ? esc(x.n) : '·'}</div>`;
+  };
+  return `<div class="bt">Decisões tomadas · rodada ${S.rnd}</div><div class="bgrid"><div></div>
+    <div class="bn">${esc(nm(0))}</div><div class="bn">${esc(nm(1))}</div>
+    ${TIPOS.map(k => `<div class="bk" title="${DEC[k].t}">${DEC[k].e}</div>${cell(0, k)}${cell(1, k)}`).join('')}</div>`;
 }
 function flipCard(){ const c = $('#table .nc'); if (!c) return; c.classList.remove('flipin'); void c.offsetWidth; c.classList.add('flipin'); }
 
@@ -427,6 +495,7 @@ for (const dom of [0, 1]){
     if (!S || S.ended) return;
     const p = sideP(dom);
     if (online() && p !== ME) return;
+    if (Date.now() - soltouEm < 350) return;   // acabou de arrastar: não conta como toque
     const b = e.target.closest('[data-act]');
     if (b){
       const a = b.dataset.act;
@@ -450,6 +519,75 @@ for (const dom of [0, 1]){
     if (e.key === 'Enter' && e.target.matches('.write input')){ e.preventDefault(); enviarEscrito(sideP(dom)); }
   });
 }
+// ---- Puxar a carta da mão e jogar na mesa ----
+// Toque continua selecionando; arrastar para cima (em direção à mesa) e soltar joga a carta.
+let PUXA = null, soltouEm = 0;
+for (const dom of [0, 1]){
+  $(`#side${dom}`).addEventListener('pointerdown', e => {
+    if (!S || S.ended || PUXA || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const card = e.target.closest('.dc.pick,.nc.pick');
+    if (!card) return;
+    const p = sideP(dom);
+    if (online() && p !== ME) return;
+    PUXA = {card, p, dom, id: e.pointerId, x0: e.clientX, y0: e.clientY, clone: null};
+  });
+}
+// para que lado fica a mesa, na tela, para quem está puxando (o lado de cima está de ponta-cabeça no modo mesa)
+const deCima = d => d.dom === 1 && !online();
+function voo(d, dx, dy){ return `translate(${d.rx + dx}px,${d.ry + dy}px)${deCima(d) ? ' rotate(180deg)' : ''} scale(1.06)`; }
+document.addEventListener('pointermove', e => {
+  const d = PUXA;
+  if (!d || e.pointerId !== d.id) return;
+  const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+  if (!d.clone){
+    if (Math.hypot(dx, dy) < 10) return;
+    if (Math.abs(dx) > Math.abs(dy) * 1.3){ PUXA = null; return; }   // gesto de lado: é para rolar a mão
+    const r = d.card.getBoundingClientRect();
+    d.rx = r.left; d.ry = r.top;
+    d.clone = d.card.cloneNode(true);
+    d.clone.classList.remove('sel', 'pick');
+    d.clone.classList.add('voando');
+    d.clone.style.width = r.width + 'px'; d.clone.style.height = r.height + 'px';
+    document.body.appendChild(d.clone);
+    d.card.classList.add('puxada');
+    SFX.tick();
+  }
+  d.clone.style.transform = voo(d, dx, dy);
+  $('#table').classList.toggle('alvo', vaiJogar(d, e));
+});
+function vaiJogar(d, e){
+  const t = $('#table').getBoundingClientRect(), dy = e.clientY - d.y0;
+  const naMesa = e.clientX > t.left - 40 && e.clientX < t.right + 40 && e.clientY > t.top - 40 && e.clientY < t.bottom + 40;
+  return naMesa || (deCima(d) || (online() ? false : d.dom === 1) ? dy > 90 : dy < -90);
+}
+function soltar(e, cancelou){
+  const d = PUXA;
+  if (!d || e.pointerId !== d.id) return;
+  PUXA = null;
+  $('#table').classList.remove('alvo');
+  if (!d.clone) return;                     // foi só um toque: o clique cuida
+  soltouEm = Date.now();
+  const dx = e.clientX - d.x0, dy = e.clientY - d.y0, joga = !cancelou && vaiJogar(d, e);
+  const de = voo(d, dx, dy);
+  let para;
+  if (joga){
+    const alvo = $('#table').querySelector(d.card.classList.contains('dc') ? '.slot.d,.dc' : '.slot.n,.nc') || $('#table');
+    const t = alvo.getBoundingClientRect(), w = d.clone.offsetWidth, h = d.clone.offsetHeight;
+    const giro = flipView() ? ' rotate(180deg)' : '';
+    para = `translate(${t.left + t.width / 2 - w / 2}px,${t.top + t.height / 2 - h / 2}px)${giro} scale(1)`;
+  } else para = voo(d, 0, 0).replace(' scale(1.06)', ' scale(1)');
+  const fim = () => {
+    d.clone.remove(); d.card.classList.remove('puxada');
+    if (!joga) return;
+    if (d.card.classList.contains('dc')){ SELD = null; dispatch(d.p, {t: 'decide', k: d.card.dataset.k}); }
+    else { SELN = null; dispatch(d.p, {t: 'name', id: +d.card.dataset.id}); }
+  };
+  if (d.clone.animate){ const an = d.clone.animate([{transform: de}, {transform: para}], {duration: joga ? 220 : 180, easing: 'ease-out'}); an.onfinish = fim; an.oncancel = fim; }
+  else fim();
+}
+document.addEventListener('pointerup', e => soltar(e, false));
+document.addEventListener('pointercancel', e => soltar(e, true));
+
 function enviarEscrito(p){
   const txt = limpaNome(DRAFT);
   if (!txt) return;
@@ -466,13 +604,11 @@ function hideOverlay(){ $('#overlay').classList.remove('on'); OV = null; reactUI
 const LOGO = `<div class="logo">DECIDA<span>💍🔥🔪💋</span></div>`;
 
 function showEnd(){
-  const blocos = [0, 1].map(p => {
-    const h = S.hist.filter(x => x.p === p);
-    if (!h.length) return `<h4>${esc(nm(p))}</h4><div>Não decidiu nada 🤷</div>`;
-    return `<h4>${esc(nm(p))}</h4>` + h.map(x => `<div>${DEC[x.d].e} ${DEC[x.d].fez} <b>${esc(x.n)}</b></div>`).join('');
-  }).join('');
+  const blocos = !S.hist.length ? '<div>Ninguém decidiu nada 🤷</div>' :
+    [...new Set(S.hist.map(x => x.r))].map(r => `<h4>Rodada ${r}</h4>` + S.hist.filter(x => x.r === r)
+      .map(x => `<div>${DEC[x.d].e} ${esc(nm(x.p))} ${DEC[x.d].fez} <b>${esc(x.n)}</b></div>`).join('')).join('');
   const panel = `<div class="panel">${LOGO}
-    <div class="big">${S.round} rodada${S.round === 1 ? '' : 's'} ${S.tox ? '☢️' : ''}</div>
+    <div class="big">${S.total} decis${S.total === 1 ? 'ão' : 'ões'} tomada${S.total === 1 ? '' : 's'} ${S.tox ? '☢️' : ''}</div>
     <div class="hist">${blocos}</div>
     <button class="btn primary resume">Voltar ao jogo</button>
     <div class="row"><button class="btn again">Nova partida</button><button class="btn leave">Sair</button></div></div>`;
@@ -937,7 +1073,8 @@ function startScreen(){
       <b>Como jogar:</b> quem decide joga uma carta de decisão:
       <b>💍 CASO</b>, <b>🔥 TRANSO</b>, <b>🔪 MATO</b> ou <b>💋 BEIJO</b>.
       Em seguida o outro joga uma <b>carta branca</b> com um nome, e pronto: é com essa pessoa. A vez alterna.<br>
-      • Cada um tem as 4 decisões; usou todas, elas voltam<br>
+      • <b>Puxe a carta</b> da mão e solte na mesa para jogar (ou toque e confirme)<br>
+      • A rodada só termina quando os dois jogaram as 4 decisões; tudo fica no quadro <b>Decisões tomadas</b><br>
       • Cartas brancas: ${MAO} na mão, com 🔄 Trocar uma vez por vez<br>
       • <b>☢️ Tóxico:</b> as cartas brancas vêm em branco e o nome é escrito na hora<br>
       • Toquem em <b>Encerrar</b> para ver quem casou, transou, matou e beijou quem</div>
