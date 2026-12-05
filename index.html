@@ -660,7 +660,7 @@ const novoCodigo = () => Array.from({length: 5}, () => ALFABETO[Math.floor(Math.
 const PARAMS = new URLSearchParams(location.search);
 // Servidores que ajudam os celulares a se ligarem através de redes diferentes (STUN/TURN).
 // Para um servidor de retransmissão próprio (Metered), coloque o endereço de credenciais abaixo.
-const TURN_CREDENCIAIS = '';
+const TURN_CREDENCIAIS = 'https://orgulhodesobra.metered.live/api/v1/turn/credentials?apiKey=6b135a1cfddbc57a9fec5c24';
 let ICE = [
   {urls: 'stun:stun.l.google.com:19302'},
   {urls: 'stun:stun.cloudflare.com:3478'},
@@ -777,7 +777,7 @@ function connectToHost(){
   const falha = () => {
     if (NET.conn !== conn || NET.gotState) return;
     clearTimeout(NET.t2); NET.conn = null; try { conn.close(); } catch (e) {}
-    netError('Os dois celulares se encontraram, mas não conseguiram se ligar. Muitos roteadores bloqueiam a ligação entre aparelhos do mesmo Wi-Fi. Tentem com um dos celulares nos dados móveis.', true);
+    netError('Os celulares se encontraram, mas não conseguiram se ligar. A rede de um deles pode estar bloqueando a conexão. Tentem de novo e, se continuar, troquem a rede de um dos celulares (Wi-Fi ou dados móveis).', true);
   };
   clearTimeout(NET.t2); NET.gotState = false;
   NET.t2 = setTimeout(() => { if (!conn.open) falha(); }, 15000);
