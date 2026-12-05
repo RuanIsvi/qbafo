@@ -7,7 +7,7 @@ Conteúdo adulto: a entrada pede a data de nascimento e uma senha.
 No modo online, o botão **😀 Reagir** (ao lado de Encerrar partida) abre 12 emojis. A reação aparece nos dois celulares, saindo do lado de quem mandou. Não vale ponto: as risadas continuam nos botões de 0 a 3.
 
 ## DECIDA (`decida.html`)
-Caso, transo, mato ou beijo, para 2 (1 celular ou 2 celulares). Um joga a carta de decisão (💍 CASO lilás, 🔥 TRANSO vermelha, 🔪 MATO preta, 💋 BEIJO rosa) e o outro joga uma carta branca com um nome: artistas de novela (homens e mulheres) e do cinema internacional, ou, no modo **☢️ Tóxico**, um nome escrito na hora. Para jogar, puxe a carta da mão e solte na mesa. A rodada só termina quando os dois jogaram as 4 decisões, e o quadro **Decisões tomadas** vai sendo preenchido na mesa. Usa a mesma entrada +18 e a mesma senha do QBAFO; o atalho fica no menu. As listas de nomes ficam no começo do script, em `CATS`.
+Caso, transo, mato ou beijo, para 2 (1 celular ou 2 celulares). Um joga a carta de decisão (💍 CASO lilás, 🔥 TRANSO vermelha, 🔪 MATO preta, 💋 BEIJO rosa) e o outro joga uma carta branca com um nome: artistas de novela (homens e mulheres) e do cinema internacional, ou, no modo **☢️ Tóxico**, um nome escrito na hora — e aí a ordem inverte: primeiro o nome é escrito, depois vem a decisão. Para jogar, puxe a carta da mão e solte na mesa. A rodada só termina quando os dois jogaram as 4 decisões, e o quadro **Decisões tomadas** vai sendo preenchido na mesa. Usa a mesma entrada +18 e a mesma senha do QBAFO; o atalho fica no menu. As listas de nomes ficam no começo do script, em `CATS`.
 
 ## Arquivos
 - `index.html` – menu "ÁREA 🔞🔥" com o aviso +18 e a escolha do jogo

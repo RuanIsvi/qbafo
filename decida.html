@@ -313,7 +313,8 @@ function newMatch(opts){
   render();
 }
 function startTurn(){
-  S.d = null; S.n = null; S.swapped = false; S.turnId++; S.phase = 'decide'; S.log = '';
+  S.d = null; S.n = null; S.swapped = false; S.turnId++; S.log = '';
+  S.phase = S.tox ? 'nome' : 'decide';   // no ☢️ tóxico a vez começa escrevendo o nome
 }
 // depois de mostrar a decisão: passa a vez, ou fecha a rodada quando todas as cartas de decisão foram jogadas
 function avancar(){
@@ -330,7 +331,9 @@ function avancar(){
 function doDecide(p, k){
   if (S.ended || S.phase !== 'decide' || p !== S.cur || !S.dec[p].includes(k)) return;
   S.dec[p] = S.dec[p].filter(x => x !== k);
-  S.d = k; S.phase = 'nome'; S.log = '';
+  S.d = k; S.log = '';
+  if (S.tox && S.n) return revelar();      // tóxico: o nome já está na mesa, a decisão fecha a jogada
+  S.phase = 'nome';
   fx('sfx', 'play');
   render();
 }
@@ -347,7 +350,18 @@ function doName(p, a){
     S.hands[p] = S.hands[p].filter(c => c !== card);
     fill(p);
   }
-  S.n = card; S.phase = 'show';
+  S.n = card;
+  if (S.tox && !S.d){                      // tóxico: nome escrito primeiro, agora o outro decide
+    S.phase = 'decide';
+    fx('sfx', 'play'); fx('flip');
+    render();
+    return;
+  }
+  revelar();
+}
+function revelar(){
+  const card = S.n;
+  S.phase = 'show';
   S.hist.push({p: S.cur, d: S.d, n: card.n, r: S.rnd});
   S.total++;
   const D = DEC[S.d];
@@ -442,11 +456,11 @@ function render(){
   $('#app').classList.toggle('online', online());
   for (let p = 0; p < N; p++) renderSide(p);
   $('#center').classList.toggle('flip', flipView());
-  const st = S.phase === 'decide' ? `Rodada ${S.rnd} · vez de ${nm(S.cur)} decidir`
+  const st = S.phase === 'decide' ? (S.n ? `${nm(S.cur)}, o que você faz com ${S.n.n}?` : `Rodada ${S.rnd} · vez de ${nm(S.cur)} decidir`)
     : S.phase === 'nome' ? `${nm(namer())}, ${S.tox ? 'escreva' : 'jogue'} um nome!`
     : S.phase === 'fim' ? `Rodada ${S.rnd} completa! 🎉 Todas as cartas foram jogadas`
     : `Rodada ${S.rnd} · ${nm(S.cur)} decidiu!`;
-  $('#status').textContent = S.log && S.phase === 'decide' ? S.log : st;
+  $('#status').textContent = S.log && S.phase === (S.tox ? 'nome' : 'decide') ? S.log : st;
 
   // mesa: carta de decisão + carta branca (com prévia só para quem está escolhendo)
   const euEscolho = !online() || actor() === ME;
@@ -466,9 +480,12 @@ function render(){
   else if (S.phase === 'show'){
     ph.innerHTML = `<span class="v ${S.d}">${DEC[S.d].frase}</span> ${esc(S.n.n)}!`;
     who.textContent = `— ${nm(S.cur)} ${DEC[S.d].fez} ${S.n.n}`;
-  } else if (S.phase === 'nome'){
+  } else if (S.phase === 'nome' && S.d){
     ph.innerHTML = `<span class="v ${S.d}">${DEC[S.d].frase}</span> ___`;
     who.textContent = `Decisão de ${nm(S.cur)}`;
+  } else if (S.phase === 'decide' && S.n){
+    ph.innerHTML = d ? `<span class="v ${d}">${DEC[d].frase}</span> ${esc(S.n.n)}?` : `??? ${esc(S.n.n)}`;
+    who.textContent = `Nome escrito por ${nm(namer())}`;
   } else { ph.innerHTML = ''; who.textContent = ''; }
   $('#board').innerHTML = boardHTML();
   $('#table').hidden = S.phase === 'fim';
@@ -1052,7 +1069,7 @@ function startScreen(){
       <div class="muted">Quem entra nas cartas brancas</div>
       <div class="chips">${Object.keys(CATS).map(k => `<button data-cat="${k}">${CATS[k].nome}</button>`).join('')}</div>
     </div>
-    <div class="muted" id="toxInfo" hidden>☢️ Sem lista: quem joga a carta branca escreve o nome que quiser. Ex, crush, chefe, amigo do grupo… responsabilidade de vocês 😈</div>
+    <div class="muted" id="toxInfo" hidden>☢️ Sem lista e com a ordem invertida: a vez começa com um escrevendo o nome que quiser, e só depois o outro decide o que faz com ele. Ex, crush, chefe, amigo do grupo… responsabilidade de vocês 😈</div>
     <div class="themes" role="tablist" aria-label="Modo">
       <button data-mode-pick="mesa">📱 1 celular</button><button data-mode-pick="online">📲 2 celulares</button>
     </div>
@@ -1076,7 +1093,7 @@ function startScreen(){
       • <b>Puxe a carta</b> da mão e solte na mesa para jogar (ou toque e confirme)<br>
       • A rodada só termina quando os dois jogaram as 4 decisões; tudo fica no quadro <b>Decisões tomadas</b><br>
       • Cartas brancas: ${MAO} na mão, com 🔄 Trocar uma vez por vez<br>
-      • <b>☢️ Tóxico:</b> as cartas brancas vêm em branco e o nome é escrito na hora<br>
+      • <b>☢️ Tóxico:</b> a ordem inverte: primeiro um escreve o nome na carta branca, depois o outro joga a decisão<br>
       • Toquem em <b>Encerrar</b> para ver quem casou, transou, matou e beijou quem</div>
     ${prefs()}
     <a class="btn" href="./">‹ Voltar aos jogos</a></div>`, 'start');
