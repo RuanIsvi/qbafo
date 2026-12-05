@@ -1,8 +1,8 @@
 // Service worker do QBAFO: guarda o jogo no celular para funcionar sem internet.
 // Ao publicar uma versão nova, mude o número em VERSAO para os celulares baixarem a atualização.
-const VERSAO = 'qbafo-v9';
+const VERSAO = 'qbafo-v10';
 const ARQUIVOS = [
-  './', './index.html', './trancar.html', './glass.css', './manifest.webmanifest',
+  './', './index.html', './decida.html', './trancar.html', './glass.css', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './vendor/peerjs.min.js', './vendor/qrcode.js'

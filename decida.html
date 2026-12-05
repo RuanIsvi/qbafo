@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16121f">
+<title>DECIDA · QBAFO</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QBAFO">
+<style>
+:root{--bg:#16121f;--panel:#241d33;--line:#3a2f52;--ink:#f4f0fa;--muted:#a99fbd;--accent:#ff218c;--ok:#1fbf6a;--bad:#ff4d4d;--veil:rgba(22,18,31,.78)}
+:root[data-theme="light"]{--bg:#f6f2fb;--panel:#ffffff;--line:#d9cfe8;--ink:#1e1830;--muted:#6b5f82;--veil:rgba(246,242,251,.85)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{overflow:hidden;user-select:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;color:inherit}
+button:disabled{opacity:.35;cursor:default}
+[hidden]{display:none !important}
+.muted{color:var(--muted);font-size:14px}
+.btn{padding:14px 10px;font-weight:800;font-size:16px;background:var(--panel);border:1px solid var(--line)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+a.btn{text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:center;border-radius:14px}
+a.btn.zap{background:#25D366;border-color:#25D366;color:#06301a}
+
+.app{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);height:100%;max-width:560px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom))}
+
+/* lados */
+.side{min-width:0;padding:8px 8px 10px;border-radius:18px;border:2px solid transparent;transition:background .3s,border-color .3s;display:flex;flex-direction:column;gap:8px}
+.side.top{transform:rotate(180deg)}
+.app.online .side.top{transform:none}
+.side.act{background:rgba(255,33,140,.08);border-color:rgba(255,33,140,.55)}
+.head{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 4px}
+.head .nm{font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:var(--accent);flex:none}
+.tag.w{background:#fff;color:#1a1a1a;border:1px solid #bbb}
+.head .pts{margin-left:auto;background:var(--panel);border:1px solid var(--line);padding:3px 10px;border-radius:999px;font-weight:800;flex:none}
+.wait{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:14px;padding:2px 4px;min-height:40px}
+.app.online .side.top .hand-wrap,.app.online .side.top .ctrl,.app.online .side.top .write{display:none}
+
+/* cartas de decisão */
+.hand{display:flex;gap:8px;overflow-x:auto;padding:14px 10px 8px;scrollbar-width:none}
+.hand::-webkit-scrollbar{display:none}
+.hand.dec{justify-content:center}
+.dc{width:74px;height:104px;flex:none;border-radius:12px;border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:900;font-size:13px;letter-spacing:.6px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s,opacity .2s}
+.dc b{font-size:30px;line-height:1}
+.dc.caso{background:linear-gradient(160deg,#C9A0F0,#8E5BC8)}
+.dc.transo{background:linear-gradient(160deg,#FF4B3E,#B3000C)}
+.dc.mato{background:linear-gradient(160deg,#3a3a3a,#050505)}
+.dc.beijo{background:linear-gradient(160deg,#FF9ACB,#F2408F)}
+.dc.pick{cursor:pointer}
+.dc.used{opacity:.22;filter:grayscale(.7)}
+.dc.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--ink),0 8px 18px rgba(0,0,0,.45)}
+
+/* cartas de nome (brancas) */
+.nc{width:104px;height:136px;flex:none;border-radius:12px;padding:12px 8px 20px;position:relative;background:#fff;border:2px solid #d8d3e2;color:#1a1a1a;
+  font-size:15px;font-weight:800;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.nc small{position:absolute;bottom:6px;left:0;right:0;font-size:10px;font-weight:700;color:#8a8399;letter-spacing:.3px}
+.nc.pick{cursor:pointer}
+.nc.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--accent),0 8px 18px rgba(0,0,0,.45)}
+.ctrl{display:flex;gap:8px}
+.ctrl > *{flex:1}
+.go{background:var(--accent);color:#fff;font-weight:900;font-size:18px;padding:14px 8px;border-radius:16px}
+.ctrl .swap{flex:0 0 auto;padding:14px 14px;border-radius:16px;font-weight:800;font-size:15px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+/* ☢️ tóxico: a carta branca é escrita na hora */
+.write{display:flex;flex-direction:column;gap:8px;padding:6px 4px 0}
+.write .blankcard{background:#fff;border:2px dashed #b9b0c9;border-radius:14px;padding:10px;display:flex;align-items:center;gap:8px}
+.write .blankcard input{flex:1;min-width:0;background:transparent !important;border:0 !important;color:#1a1a1a !important;font-size:18px;font-weight:800;text-align:center;padding:10px 4px;outline:none;box-shadow:none !important;user-select:text}
+.write .blankcard input::placeholder{color:#9d95ad;font-weight:700}
+.tox{font-size:12px;font-weight:800;color:#c7f000;text-align:center;letter-spacing:.3px}
+:root[data-theme="light"] .tox{color:#5c7a00}
+
+/* centro */
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .45s ease;min-height:0;padding:4px 8px;overflow:hidden}
+.center.flip{transform:rotate(180deg)}
+.status{font-size:14px;font-weight:700;color:var(--muted);text-align:center}
+.table{display:flex;gap:14px;align-items:center;justify-content:center}
+.table .dc{width:112px;height:156px;font-size:18px;border-width:4px;cursor:default}
+.table .dc b{font-size:46px}
+.table .nc{width:124px;height:156px;font-size:19px;border-width:3px}
+.table .nc.preview,.table .dc.preview{opacity:.75}
+.slot{border:3px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:34px;font-weight:900}
+.table .slot.d{width:112px;height:156px}
+.table .slot.n{width:124px;height:156px}
+.plus{font-size:24px;font-weight:900;color:var(--muted)}
+.phrase{font-size:26px;font-weight:900;text-align:center;line-height:1.2;min-height:32px;max-width:340px}
+.phrase .v{padding:0 2px}
+.phrase .v.caso{color:#B98AE6}.phrase .v.transo{color:#FF4B3E}.phrase .v.mato{color:var(--ink)}.phrase .v.beijo{color:#FF6FB0}
+.who{font-size:13px;color:var(--muted);font-weight:700;margin-top:-8px;text-align:center}
+.flipin{animation:flipin .45s ease}
+@keyframes flipin{0%{transform:rotateY(80deg);opacity:.3}100%{transform:none;opacity:1}}
+.nextbtn{background:var(--accent);color:#fff;font-weight:900;font-size:16px;padding:12px 22px;border-radius:999px}
+.tools{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.endbtn{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px}
+
+/* efeitos */
+#pop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:80}
+#pop.flip{transform:rotate(180deg)}
+#pop span{display:inline-block;white-space:nowrap;font-size:64px;font-weight:900;color:#fff;text-shadow:0 4px 0 var(--accent),0 8px 24px rgba(0,0,0,.6);opacity:0}
+#pop span.on{animation:pop 1s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.12)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+#fx i{position:absolute;left:0;top:0;border-radius:1px;will-change:transform,opacity}
+
+/* telas */
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;justify-content:center;padding:24px;overflow-y:auto;align-items:flex-start}
+.overlay.on{display:flex}
+.overlay > *{margin:auto}
+.panel{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.dual{display:flex;flex-direction:column;justify-content:space-around;align-items:center;min-height:100%;width:100%;gap:24px}
+.dual .flip{transform:rotate(180deg)}
+.dual .panel{gap:10px}
+.logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:46px;font-weight:900;letter-spacing:3px;color:var(--ink)}
+.logo span{font-size:26px;letter-spacing:6px}
+.dual .logo{font-size:28px}.dual .logo span{font-size:18px}
+.big{font-size:22px;font-weight:800}
+.warn18{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;font-size:14px;line-height:1.5;color:var(--muted)}
+.warn18 b{color:var(--ink)}
+.badge18{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:17px;align-self:center;border:3px solid #fff}
+.dob{display:grid;grid-template-columns:1fr 1.4fr 1.2fr;gap:8px}
+select,input{font:inherit;padding:12px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center;width:100%}
+.err{color:var(--bad);font-weight:700;font-size:14px;min-height:18px}
+.themes{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:14px}
+.themes button{flex:1;padding:10px 4px;font-weight:700;background:transparent;color:var(--muted);font-size:14px}
+.themes button.on{background:var(--accent);color:#fff}
+.themes.tox-pick button[data-tox="1"].on{background:#9bd600;color:#132000}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chips button{padding:10px 6px;font-weight:700;font-size:13px;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:12px}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px}.row > *{flex:1;min-width:0}
+.or{color:var(--muted);font-size:13px}
+.check{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--muted)}
+.check input{width:auto}
+.rules{text-align:left;background:var(--panel);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--muted);line-height:1.5}
+.rules b{color:var(--ink)}
+.qr{background:#fff;border-radius:18px;padding:10px;width:230px;height:230px;margin:0 auto}
+.qr svg{width:100%;height:100%;display:block}
+.code{font-size:40px;font-weight:900;letter-spacing:10px;margin-top:-8px}
+.dots::after{content:'';animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.hist{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.6;max-height:34vh;overflow-y:auto}
+.hist h4{margin:6px 0 2px;font-size:14px;color:var(--ink)}
+.hist div{color:var(--muted)}
+.hist div b{color:var(--ink)}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:4px}
+@media (prefers-reduced-motion:reduce){.center,.flipin,.dc,.nc{transition:none;animation:none}#pop span.on{animation:none;opacity:1}}
+/* reações (só com 2 celulares) */
+.reactbtn{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:800;padding:5px 12px 5px 10px;border-radius:999px;display:flex;align-items:center;gap:5px}
+.reactbtn b{font-size:18px;line-height:1}
+.reactbtn.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,33,140,.3)}
+.react-tray{position:fixed;z-index:71;left:0;top:0;display:grid;grid-template-columns:repeat(6,44px);gap:4px;padding:6px;border-radius:18px;
+  background:var(--solid,var(--panel));border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.react-tray button{width:44px;height:44px;font-size:26px;line-height:1;padding:0;background:transparent;border-radius:12px}
+.react-tray button:active{background:rgba(255,33,140,.18);transform:scale(.9)}
+.bubble{position:fixed;left:0;top:0;z-index:96;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;
+  animation:bubble 2.4s ease-out forwards;will-change:transform,opacity}
+.bubble b{font-size:46px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.bubble span{font-size:12px;font-weight:800;background:var(--solid,var(--panel));border:1px solid var(--line);padding:1px 8px;border-radius:999px;
+  max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes bubble{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}12%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.15)}
+  22%{transform:translate(var(--x),var(--y)) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + var(--dy))) scale(1)}}
+@media (prefers-reduced-motion:reduce){.bubble{animation:bubbleFade 2.4s linear forwards;transform:translate(var(--x),var(--y))}
+  @keyframes bubbleFade{0%,80%{opacity:1}100%{opacity:0}}}
+</style>
+<link rel="stylesheet" href="glass.css">
+<style>
+/* as cartas e a caixa de escrever não ficam de vidro */
+.nc,.write .blankcard{background:#fff !important;border-color:#d8d3e2 !important}
+.write .blankcard{border-style:dashed !important;border-color:#b9b0c9 !important}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <section class="side top" id="side1"></section>
+  <div class="center" id="center">
+    <div class="status" id="status"></div>
+    <div class="table" id="table"></div>
+    <div class="phrase" id="phrase"></div>
+    <div class="who" id="who"></div>
+    <div class="tools">
+      <button class="nextbtn" id="nextBtn" hidden>Próxima ▶</button>
+      <button class="reactbtn" id="reactBtn" aria-label="Mandar reação" aria-expanded="false" hidden><b>😀</b>Reagir</button>
+      <button class="endbtn" id="endBtn">Encerrar partida</button>
+    </div>
+  </div>
+  <section class="side bottom" id="side0"></section>
+</div>
+<div class="overlay on" id="overlay"></div>
+<div class="react-tray" id="reactTray" role="menu" aria-label="Reações" hidden></div>
+<div id="pop"><span></span></div>
+<div id="fx"></div>
+
+<script>
+// ================= DECIDA: Caso, Mato, Transo ou Beijo =================
+// Um joga uma carta de decisão; em seguida o outro joga uma carta branca com um nome.
+// A vez alterna. Sem pontos: no fim aparece o histórico de quem casou, transou, matou e beijou quem.
+const MAO = 5;                  // cartas brancas na mão
+const NOME_MAX = 30;            // tamanho máximo de um nome escrito no modo tóxico
+const LEMBRAR_DIAS = 30;
+const ITER = 600000;
+
+const DEC = {
+  caso:   {t: 'CASO',   e: '💍', cor: '#A874DC', frase: 'CASO com', fez: 'casou com'},
+  transo: {t: 'TRANSO', e: '🔥', cor: '#E0201B', frase: 'TRANSO com', fez: 'transou com'},
+  mato:   {t: 'MATO',   e: '🔪', cor: '#111111', frase: 'MATO', fez: 'matou'},
+  beijo:  {t: 'BEIJO',  e: '💋', cor: '#FF5FA2', frase: 'BEIJO', fez: 'beijou'}
+};
+const TIPOS = ['caso', 'transo', 'mato', 'beijo'];
+
+// ================= Cartas brancas =================
+const CATS = {
+  novH: {nome: '📺 Novela · homens', tag: '📺 novela', lista: ['Tony Ramos','Antonio Fagundes','Reynaldo Gianecchini','Cauã Reymond','Rodrigo Lombardi','Marcos Palmeira','Lázaro Ramos','Murilo Benício','Rodrigo Santoro','Selton Mello','Wagner Moura','Bruno Gagliasso','José Loreto','Juliano Cazarré','Chay Suede','Sergio Guizé','Humberto Martins','Marcello Novaes','Edson Celulari','Fábio Assunção','Thiago Lacerda','Malvino Salvador','Thiago Fragoso','Mateus Solano','Marcos Caruso','Stênio Garcia','Alexandre Nero','Caio Castro','Klebber Toledo','Rafael Cardoso','Romulo Estrela','Felipe Simas','Jesuíta Barbosa','Marcos Pasquim','Dan Stulbach','Eriberto Leão','Daniel de Oliveira','Ícaro Silva','Babu Santana','Fabrício Boliveira','Juan Paiva','Nicolas Prattes','Gabriel Leone','Johnny Massaro','Vladimir Brichta','Marco Nanini','Matheus Nachtergaele','Cássio Gabus Mendes','Henri Castelli','Paulo Betti','Herson Capri','Sérgio Marone','Emilio Dantas','Eduardo Moscovis','Antônio Calloni','Leopoldo Pacheco','Rodrigo Simas','Mauricio Destri']},
+  novM: {nome: '📺 Novela · mulheres', tag: '📺 novela', lista: ['Glória Pires','Regina Duarte','Fernanda Montenegro','Fernanda Torres','Susana Vieira','Vera Fischer','Giovanna Antonelli','Juliana Paes','Grazi Massafera','Paolla Oliveira','Débora Falabella','Taís Araujo','Camila Pitanga','Claudia Raia','Adriana Esteves','Deborah Secco','Marina Ruy Barbosa','Bruna Marquezine','Isis Valverde','Carolina Dieckmann','Alessandra Negrini','Mariana Ximenes','Letícia Spiller','Lília Cabral','Christiane Torloni','Malu Mader','Patrícia Pillar','Dira Paes','Cássia Kis','Vanessa Giácomo','Sheron Menezzes','Cleo Pires','Leandra Leal','Andréa Beltrão','Regina Casé','Agatha Moreira','Alice Wegmann','Larissa Manoela','Camila Queiroz','Nathalia Dill','Tatá Werneck','Ingrid Guimarães','Marjorie Estiano','Bianca Bin','Sophie Charlotte','Fernanda Vasconcellos','Ana Paula Arósio','Juliana Alves','Priscila Fantin','Flávia Alessandra','Danielle Winits','Luana Piovani','Carolina Ferraz','Glória Menezes','Betty Faria','Zezé Motta','Jéssica Ellen','Barbara Reis','Elizabeth Savala','Drica Moraes']},
+  cinH: {nome: '🎬 Cinema · homens', tag: '🎬 cinema', lista: ['Brad Pitt','Leonardo DiCaprio','Keanu Reeves','Tom Cruise','Johnny Depp','Tom Hanks','Denzel Washington','Will Smith','Ryan Gosling','Ryan Reynolds','Chris Hemsworth','Chris Evans','Chris Pratt','Pedro Pascal','Timothée Chalamet','Jacob Elordi','Henry Cavill','Hugh Jackman','Jason Momoa','Dwayne Johnson','Vin Diesel','Zac Efron','Paul Mescal','Austin Butler','Jake Gyllenhaal','Robert Pattinson','Robert Downey Jr.','Matt Damon','Ben Affleck','George Clooney','Idris Elba','Michael B. Jordan','Oscar Isaac','Javier Bardem','Antonio Banderas','Andrew Garfield','Tom Holland','Cillian Murphy','Mark Ruffalo','Nicolas Cage','Samuel L. Jackson','Morgan Freeman','Al Pacino','Robert De Niro','Harrison Ford','Arnold Schwarzenegger','Sylvester Stallone','Jim Carrey','Adam Sandler','Glen Powell','Jonathan Bailey','Colman Domingo','Daniel Craig','Benedict Cumberbatch','Jeff Goldblum','Channing Tatum']},
+  cinM: {nome: '🎬 Cinema · mulheres', tag: '🎬 cinema', lista: ['Angelina Jolie','Jennifer Aniston','Jennifer Lawrence','Scarlett Johansson','Margot Robbie','Zendaya','Anne Hathaway','Julia Roberts','Meryl Streep','Nicole Kidman','Sandra Bullock','Charlize Theron','Emma Stone','Natalie Portman','Kristen Stewart','Sydney Sweeney','Florence Pugh','Jennifer Coolidge','Viola Davis','Halle Berry','Penélope Cruz','Salma Hayek','Monica Bellucci','Cate Blanchett','Keira Knightley','Emma Watson','Gal Gadot','Megan Fox','Ana de Armas','Jenna Ortega','Anya Taylor-Joy','Demi Moore','Sharon Stone','Uma Thurman','Cameron Diaz','Drew Barrymore','Reese Witherspoon',"Lupita Nyong'o",'Michelle Yeoh','Jamie Lee Curtis','Kate Winslet','Saoirse Ronan','Rachel McAdams','Jodie Foster','Tilda Swinton','Elizabeth Olsen','Dakota Johnson','Cynthia Erivo','Jennifer Lopez','Eva Mendes']}
+};
+const NOMES = [];   // [{id, n, c}] · c = categoria
+for (const c in CATS) CATS[c].lista.forEach(n => NOMES.push({id: NOMES.length, n, c}));
+
+// ================= Utilidades =================
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k){ try { localStorage.removeItem(k); } catch (e) {} }
+};
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const limpaNome = s => String(s || '').replace(/[\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, NOME_MAX);
+
+// ================= Estado =================
+const N = 2, next = p => (p + 1) % N;
+const G = {names: ['Jogador de baixo', 'Jogador de cima'], starter: 0};
+let S = null, SELD = null, SELN = null, SEL_TURN = -1, DRAFT = '';
+let MODE = 'mesa', ME = 0, NET = null, OV = null;
+const online = () => MODE === 'online';
+const bottomP = () => online() ? ME : 0;
+const sideEl = p => $(p === bottomP() ? '#side0' : '#side1');
+const sideP = dom => dom === 0 ? bottomP() : next(bottomP());
+const namer = () => next(S.cur);                         // quem joga a carta branca
+const actor = () => S.phase === 'nome' ? namer() : S.cur;
+const flipView = () => !online() && S && actor() === 1;
+const nm = p => G.names[p];
+
+// ================= Efeitos sincronizados =================
+const FXFN = {pop: (t, c) => pop(t, c), sfx: (k, a) => SFX[k](a), confetti: () => confetti(), flip: () => flipCard()};
+function fx(name, ...args){
+  try { FXFN[name](...args); } catch (e) {}
+  if (NET && NET.role === 'host') NET.out.push([name, ...args]);
+}
+
+// ================= Regras (modo mesa ou celular de quem criou a sala) =================
+function poolIds(){ return NOMES.filter(x => S.cats.includes(x.c)).map(x => x.id); }
+function drawName(){
+  if (!S.pool.length){
+    const naMao = new Set(S.hands.flat().map(c => c.id));
+    S.pool = shuffle(poolIds().filter(i => !naMao.has(i)));
+    if (!S.pool.length) S.pool = shuffle(poolIds());
+  }
+  const x = NOMES[S.pool.pop()];
+  return {id: x.id, n: x.n, c: x.c};
+}
+function fill(p){ if (S.tox) return; while (S.hands[p].length < MAO) S.hands[p].push(drawName()); }
+
+function newMatch(opts){
+  S = {cats: opts.cats, tox: !!opts.tox, cur: G.starter, phase: 'decide', dec: [TIPOS.slice(), TIPOS.slice()],
+       hands: [[], []], pool: [], d: null, n: null, hist: [], round: 0, turnId: 0, ended: false, swapped: false, log: ''};
+  fill(0); fill(1);
+  startTurn();
+  hideOverlay();
+  render();
+}
+function startTurn(){
+  S.d = null; S.n = null; S.swapped = false; S.turnId++; S.phase = 'decide'; S.log = '';
+  if (!S.dec[S.cur].length){ S.dec[S.cur] = TIPOS.slice(); S.log = `${nm(S.cur)} pegou as 4 decisões de volta`; }
+}
+function doDecide(p, k){
+  if (S.ended || S.phase !== 'decide' || p !== S.cur || !S.dec[p].includes(k)) return;
+  S.dec[p] = S.dec[p].filter(x => x !== k);
+  S.d = k; S.phase = 'nome'; S.log = '';
+  fx('sfx', 'play');
+  render();
+}
+function doName(p, a){
+  if (S.ended || S.phase !== 'nome' || p !== namer()) return;
+  let card;
+  if (S.tox){
+    const n = limpaNome(a.txt);
+    if (!n) return;
+    card = {id: -1, n, c: 'tox'};
+  } else {
+    card = S.hands[p].find(c => c.id === a.id);
+    if (!card) return;
+    S.hands[p] = S.hands[p].filter(c => c !== card);
+    fill(p);
+  }
+  S.n = card; S.phase = 'show';
+  S.hist.push({p: S.cur, d: S.d, n: card.n});
+  S.round++;
+  const D = DEC[S.d];
+  fx('flip'); fx('sfx', S.d);
+  fx('pop', `${D.e} ${D.t}!`, D.cor === '#111111' ? '#555' : D.cor);
+  if (S.d === 'caso') fx('confetti');
+  render();
+}
+function doSwap(p){
+  if (S.ended || S.tox || S.phase !== 'nome' || p !== namer() || S.swapped) return;
+  const velhas = S.hands[p].map(c => c.id);
+  S.hands[p] = [];
+  fill(p);
+  S.pool.unshift(...velhas);
+  S.swapped = true;
+  S.log = `${nm(p)} trocou as cartas`;
+  fx('sfx', 'reveal');
+  render();
+}
+function act(p, a){
+  if (!S) return;
+  if (a.t === 'decide') doDecide(p, a.k);
+  else if (a.t === 'name') doName(p, a);
+  else if (a.t === 'swap') doSwap(p);
+  else if (a.t === 'next'){ if (S.phase === 'show' && a.id === S.turnId){ S.cur = next(S.cur); startTurn(); render(); } }
+  else if (a.t === 'end'){ S.ended = true; render(); showEnd(); }
+  else if (a.t === 'resume'){ S.ended = false; hideOverlay(); render(); }
+  else if (a.t === 'again'){ G.starter = next(G.starter); newMatch({cats: S.cats, tox: S.tox}); }
+  sync();
+}
+function dispatch(p, a){
+  if (online() && NET.role === 'guest') NET.send({t: 'act', a});
+  else act(p, a);
+}
+
+// ================= Render =================
+const decHTML = (k, cls = '') => `<div class="dc ${k} ${cls}" data-k="${k}"><b>${DEC[k].e}</b>${DEC[k].t}</div>`;
+const tagOf = c => c === 'tox' ? '☢️ escrito' : (CATS[c] ? CATS[c].tag : '');
+const ncHTML = (c, cls = '') => `<div class="nc ${cls}" data-id="${c.id}">${esc(c.n)}<small>${tagOf(c.c)}</small></div>`;
+
+function renderSide(p){
+  const el = sideEl(p);
+  const mine = !online() || p === ME;
+  const deciding = S.phase === 'decide' && S.cur === p, naming = S.phase === 'nome' && namer() === p;
+  el.classList.toggle('act', !S.ended && (deciding || naming));
+  const tag = deciding ? '<span class="tag">DECIDE</span>' : (naming ? '<span class="tag w">NOME</span>' : '');
+  const feitas = S.hist.filter(h => h.p === p).length;
+  let body = '';
+  if (mine && deciding){
+    const cards = TIPOS.map(k => S.dec[p].includes(k) ? decHTML(k, 'pick' + (SELD === k ? ' sel' : '')) : decHTML(k, 'used')).join('');
+    body = `<div class="hand-wrap"><div class="hand dec">${cards}</div></div>
+      <div class="ctrl"><button class="go" data-act="decide" ${SELD ? '' : 'disabled'}>${SELD ? `Jogar ${DEC[SELD].t} ${DEC[SELD].e}` : 'Escolha sua decisão'}</button></div>`;
+  } else if (mine && naming && S.tox){
+    body = `<div class="write">
+      <div class="tox">☢️ MODO TÓXICO · escreva o nome na carta branca</div>
+      <div class="blankcard"><input id="wName${p}" maxlength="${NOME_MAX}" placeholder="Escreva um nome…" autocomplete="off" autocapitalize="words" enterkeyhint="send" value="${esc(DRAFT)}"></div>
+      <div class="ctrl"><button class="go" data-act="write" ${limpaNome(DRAFT) ? '' : 'disabled'}>Jogar nome ✍️</button></div></div>`;
+  } else if (mine && naming){
+    const cards = S.hands[p].map(c => ncHTML(c, 'pick' + (SELN === c.id ? ' sel' : ''))).join('');
+    body = `<div class="hand-wrap"><div class="hand">${cards}</div></div>
+      <div class="ctrl"><button class="swap" data-act="swap" ${S.swapped ? 'disabled' : ''}>🔄 ${S.swapped ? 'Trocou' : 'Trocar'}</button>
+      <button class="go" data-act="name" ${SELN !== null ? '' : 'disabled'}>${SELN !== null ? 'Jogar nome ✨' : 'Escolha um nome'}</button></div>`;
+  } else {
+    const msg = !mine ? '' : (S.phase === 'decide' ? `${esc(nm(S.cur))} está decidindo…` : S.phase === 'nome' ? `${esc(nm(namer()))} está ${S.tox ? 'escrevendo' : 'escolhendo'} o nome…` : '');
+    const restantes = S.dec[p].length;
+    body = `<div class="wait"><span>${restantes} decis${restantes === 1 ? 'ão' : 'ões'} na mão${msg ? ' · ' + msg : ''}</span></div>`;
+  }
+  // no modo tóxico, não refaz a caixa de texto enquanto a pessoa digita
+  const inp = el.querySelector('.write input');
+  if (inp && mine && naming && S.tox && el.dataset.turn === String(S.turnId)){
+    const go = el.querySelector('[data-act="write"]');
+    if (go) go.disabled = !limpaNome(DRAFT);
+    el.classList.toggle('act', !S.ended);
+    return;
+  }
+  el.dataset.turn = mine && naming && S.tox ? String(S.turnId) : '';
+  el.innerHTML = `<div class="head"><span class="nm">${esc(nm(p))}</span>${tag}<span class="pts">🃏 ${feitas}</span></div>${body}`;
+}
+
+function render(){
+  if (!S) return;
+  if (SEL_TURN !== S.turnId){ SELD = null; SELN = null; DRAFT = ''; SEL_TURN = S.turnId; }
+  $('#app').classList.toggle('online', online());
+  for (let p = 0; p < N; p++) renderSide(p);
+  $('#center').classList.toggle('flip', flipView());
+  const st = S.phase === 'decide' ? `Vez de ${nm(S.cur)} decidir`
+    : S.phase === 'nome' ? `${nm(namer())}, ${S.tox ? 'escreva' : 'jogue'} um nome!`
+    : `Rodada ${S.round}`;
+  $('#status').textContent = S.log && S.phase === 'decide' ? S.log : st;
+
+  // mesa: carta de decisão + carta branca (com prévia só para quem está escolhendo)
+  const euEscolho = !online() || actor() === ME;
+  const d = S.d || (S.phase === 'decide' && euEscolho ? SELD : null);
+  let n = S.n, prev = false;
+  if (!n && S.phase === 'nome' && euEscolho){
+    if (S.tox && limpaNome(DRAFT)){ n = {n: limpaNome(DRAFT), c: 'tox'}; prev = true; }
+    else if (!S.tox && SELN !== null){ n = S.hands[namer()].find(c => c.id === SELN); prev = true; }
+  }
+  const tb = $('#table');
+  const key = `${S.turnId}|${S.phase}`;
+  tb.innerHTML = (d ? decHTML(d, S.d ? '' : 'preview') : '<div class="slot d">?</div>') + '<div class="plus">+</div>' +
+    (n ? ncHTML(n, (prev ? 'preview' : '') + (S.phase === 'show' ? ' shown' : '')) : `<div class="slot n">${S.tox ? '☢️' : '?'}</div>`);
+  tb.dataset.key = key;
+  const ph = $('#phrase'), who = $('#who');
+  if (S.phase === 'show'){
+    ph.innerHTML = `<span class="v ${S.d}">${DEC[S.d].frase}</span> ${esc(S.n.n)}!`;
+    who.textContent = `— ${nm(S.cur)} ${DEC[S.d].fez} ${S.n.n}`;
+  } else if (S.phase === 'nome'){
+    ph.innerHTML = `<span class="v ${S.d}">${DEC[S.d].frase}</span> ___`;
+    who.textContent = `Decisão de ${nm(S.cur)}`;
+  } else { ph.innerHTML = ''; who.textContent = ''; }
+  $('#nextBtn').hidden = S.phase !== 'show' || S.ended;
+  $('#endBtn').hidden = S.ended;
+  reactUI();
+}
+function flipCard(){ const c = $('#table .nc'); if (!c) return; c.classList.remove('flipin'); void c.offsetWidth; c.classList.add('flipin'); }
+
+// ================= Eventos =================
+for (const dom of [0, 1]){
+  const side = $(`#side${dom}`);
+  side.addEventListener('click', e => {
+    if (!S || S.ended) return;
+    const p = sideP(dom);
+    if (online() && p !== ME) return;
+    const b = e.target.closest('[data-act]');
+    if (b){
+      const a = b.dataset.act;
+      if (a === 'decide' && SELD){ const k = SELD; SELD = null; dispatch(p, {t: 'decide', k}); }
+      else if (a === 'name' && SELN !== null){ const id = SELN; SELN = null; dispatch(p, {t: 'name', id}); }
+      else if (a === 'write') enviarEscrito(p);
+      else if (a === 'swap'){ SELN = null; dispatch(p, {t: 'swap'}); }
+      return;
+    }
+    const dc = e.target.closest('.dc.pick');
+    if (dc && S.phase === 'decide' && p === S.cur){ SELD = SELD === dc.dataset.k ? null : dc.dataset.k; SFX.tick(); render(); return; }
+    const nc = e.target.closest('.nc.pick');
+    if (nc && S.phase === 'nome' && p === namer()){ const id = +nc.dataset.id; SELN = SELN === id ? null : id; SFX.tick(); render(); }
+  });
+  side.addEventListener('input', e => {
+    if (!e.target.matches('.write input')) return;
+    DRAFT = e.target.value.slice(0, NOME_MAX);
+    render();
+  });
+  side.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('.write input')){ e.preventDefault(); enviarEscrito(sideP(dom)); }
+  });
+}
+function enviarEscrito(p){
+  const txt = limpaNome(DRAFT);
+  if (!txt) return;
+  DRAFT = '';
+  document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  dispatch(p, {t: 'name', txt});
+}
+$('#nextBtn').onclick = () => { if (S) dispatch(online() ? ME : 0, {t: 'next', id: S.turnId}); };
+$('#endBtn').onclick = () => { if (S) dispatch(online() ? ME : 0, {t: 'end'}); };
+
+// ================= Telas =================
+function overlay(html, kind){ $('#overlay').innerHTML = html; $('#overlay').classList.add('on'); OV = kind; reactUI(); }
+function hideOverlay(){ $('#overlay').classList.remove('on'); OV = null; reactUI(); }
+const LOGO = `<div class="logo">DECIDA<span>💍🔥🔪💋</span></div>`;
+
+function showEnd(){
+  const blocos = [0, 1].map(p => {
+    const h = S.hist.filter(x => x.p === p);
+    if (!h.length) return `<h4>${esc(nm(p))}</h4><div>Não decidiu nada 🤷</div>`;
+    return `<h4>${esc(nm(p))}</h4>` + h.map(x => `<div>${DEC[x.d].e} ${DEC[x.d].fez} <b>${esc(x.n)}</b></div>`).join('');
+  }).join('');
+  const panel = `<div class="panel">${LOGO}
+    <div class="big">${S.round} rodada${S.round === 1 ? '' : 's'} ${S.tox ? '☢️' : ''}</div>
+    <div class="hist">${blocos}</div>
+    <button class="btn primary resume">Voltar ao jogo</button>
+    <div class="row"><button class="btn again">Nova partida</button><button class="btn leave">Sair</button></div></div>`;
+  overlay(online() ? panel : `<div class="dual"><div class="flip">${panel}</div>${panel}</div>`, 'end');
+  const me = online() ? ME : 0;
+  document.querySelectorAll('#overlay .resume').forEach(x => x.onclick = () => dispatch(me, {t: 'resume'}));
+  document.querySelectorAll('#overlay .again').forEach(x => x.onclick = () => dispatch(me, {t: 'again'}));
+  document.querySelectorAll('#overlay .leave').forEach(x => x.onclick = () => leave());
+}
+
+function pop(text, color){
+  const box = $('#pop'), el = box.firstElementChild;
+  box.classList.toggle('flip', flipView());
+  el.textContent = text;
+  el.style.textShadow = `0 4px 0 ${color || 'var(--accent)'}, 0 8px 24px rgba(0,0,0,.6)`;
+  el.style.fontSize = '64px';
+  const w = el.offsetWidth, max = innerWidth * .82;
+  if (w > max) el.style.fontSize = Math.floor(64 * max / w) + 'px';
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+}
+
+// ================= Confete =================
+const FXOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CORES = ['#C9A0F0','#A874DC','#FFFFFF','#FF9ACB','#F5A9B8','#FFED00','#FF218C'];
+let live = 0;
+function burst(x, y, n = 60, power = 2){
+  const layer = $('#fx');
+  if (!FXOK || !layer.animate) return;
+  n = Math.min(n, 300 - live);
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, sp = (2 + Math.random() * 6) * power;
+    let vx = Math.cos(a) * sp, vy = Math.sin(a) * sp - 2 * power, px = 0, py = 0, rot = Math.random() * 6, life = 1;
+    const vr = Math.random() * .4 - .2, decay = .012 + Math.random() * .016, size = 4 + Math.random() * 6;
+    const frames = Math.ceil(1 / decay), kf = [];
+    for (let f = 0; f <= frames; f++){
+      if (f % 4 === 0 || f === frames) kf.push({transform: `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(${rot.toFixed(2)}rad)`, opacity: Math.max(life, 0)});
+      vy += .18; vx *= .985; px += vx; py += vy; life -= decay; rot += vr;
+    }
+    const el = document.createElement('i');
+    el.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size / 2}px;background:${CORES[Math.floor(Math.random() * CORES.length)]}`;
+    layer.appendChild(el); live++;
+    const anim = el.animate(kf, {duration: frames * 16.7, easing: 'linear'});
+    anim.onfinish = anim.oncancel = () => { el.remove(); live--; };
+  }
+}
+function confetti(){
+  const w = innerWidth, h = innerHeight;
+  [[w * .2, h * .5], [w * .8, h * .5], [w * .5, h * .35]].forEach(([x, y], i) => setTimeout(() => burst(x, y, 70, 2), i * 150));
+}
+
+// ================= Sons =================
+const SFX = (() => {
+  let ac = null, on = store.get('qbafo-som') !== 'off';
+  function ctx(){
+    if (!ac){ const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function tone(f, d = .12, type = 'sine', v = .2, t = 0, f2 = null){
+    if (!on) return; const a = ctx(); if (!a) return;
+    const s0 = a.currentTime + t, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, s0);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, s0 + d);
+    g.gain.setValueAtTime(.0001, s0); g.gain.exponentialRampToValueAtTime(v, s0 + .012); g.gain.exponentialRampToValueAtTime(.0001, s0 + d);
+    o.connect(g).connect(a.destination); o.start(s0); o.stop(s0 + d + .03);
+  }
+  const vib = p => { if (!on) return; try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+  return {
+    get on(){ return on; },
+    set(v){ on = v; store.set('qbafo-som', v ? 'on' : 'off'); if (v) tone(660, .12, 'triangle', .18); },
+    unlock(){ if (on) ctx(); },
+    tick(){ tone(900, .05, 'triangle', .1); },
+    reveal(){ tone(880, .14, 'triangle', .25); tone(1320, .2, 'triangle', .25, .12); vib(50); },
+    play(){ tone(300, .25, 'triangle', .2, 0, 900); vib(40); },
+    caso(){ [784, 988, 1175, 1568].forEach((f, i) => tone(f, .35, 'sine', .16, i * .12)); vib([40, 40, 40]); },
+    transo(){ tone(180, .5, 'sawtooth', .12, 0, 720); tone(720, .3, 'triangle', .12, .45, 1440); vib([80, 60, 120]); },
+    mato(){ tone(1400, .08, 'square', .12); [330, 262, 196].forEach((f, i) => tone(f, .4, 'sawtooth', .12, .12 + i * .28)); vib(200); },
+    beijo(){ tone(1800, .06, 'sine', .22, 0, 900); tone(2200, .05, 'sine', .15, .12, 1200); vib(30); },
+    join(){ [392, 523, 659].forEach((f, i) => tone(f, .18, 'triangle', .18, i * .1)); vib(80); },
+    react(){ tone(740, .07, 'sine', .12); tone(1110, .1, 'sine', .1, .06); }
+  };
+})();
+
+// ================= Reações (só com 2 celulares) =================
+const REACOES = ['😂', '🤣', '😱', '😳', '🙄', '💀', '🔥', '💍', '🔪', '💋', '🤢', '🏳️‍🌈'];
+let reactAt = 0;
+function reactOK(){ return online() && !!S && !OV && !!NET; }
+function reactUI(){ const ok = reactOK(); $('#reactBtn').hidden = !ok; if (!ok) closeTray(); }
+function closeTray(){ $('#reactTray').hidden = true; $('#reactBtn').classList.remove('on'); $('#reactBtn').setAttribute('aria-expanded', 'false'); }
+$('#reactTray').innerHTML = REACOES.map((e, i) => `<button role="menuitem" data-e="${i}" aria-label="Reagir com ${e}">${e}</button>`).join('');
+$('#reactBtn').onclick = e => {
+  e.stopPropagation();
+  const t = $('#reactTray');
+  if (!t.hidden) return closeTray();
+  t.hidden = false;
+  $('#reactBtn').classList.add('on'); $('#reactBtn').setAttribute('aria-expanded', 'true');
+  const b = $('#reactBtn').getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
+  t.style.top = Math.max(8, b.top - h - 8) + 'px';
+};
+$('#reactTray').onclick = e => {
+  e.stopPropagation();
+  const b = e.target.closest('[data-e]');
+  if (!b) return;
+  sendReact(+b.dataset.e);
+  closeTray();
+};
+document.addEventListener('pointerdown', e => { if (!$('#reactTray').hidden && !e.target.closest('#reactTray,#reactBtn')) closeTray(); });
+addEventListener('resize', closeTray);
+function sendReact(i){
+  if (!reactOK() || Date.now() - reactAt < 600) return;
+  reactAt = Date.now();
+  showReact(ME, i);
+  NET.send({t: 'react', e: i});
+}
+function showReact(p, i){
+  if (!REACOES[i] || !sideEl(p)) return;
+  const r = sideEl(p).getBoundingClientRect(), meu = p === bottomP();
+  const x = Math.max(36, Math.min(innerWidth - 36, r.left + r.width / 2 + (Math.random() * 80 - 40)));
+  const y = meu ? Math.max(110, r.top + 10) : Math.min(innerHeight - 60, r.bottom + 70);
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  b.innerHTML = `<b>${REACOES[i]}</b>${p === ME ? '' : `<span>${esc(nm(p))}</span>`}`;
+  b.style.setProperty('--x', `calc(${x}px - 50%)`);
+  b.style.setProperty('--y', `calc(${y}px - 100%)`);
+  b.style.setProperty('--dy', meu ? '-90px' : '70px');
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 2500);
+  if (p !== ME) SFX.react();
+}
+
+// ================= Rede (modo 2 celulares) =================
+const PREFIXO = 'qbafo-decida-';
+const ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const novoCodigo = () => Array.from({length: 5}, () => ALFABETO[Math.floor(Math.random() * ALFABETO.length)]).join('');
+const PARAMS = new URLSearchParams(location.search);
+const BATIDA = 5000, QUEDA = 15000;
+function marca(conn){
+  if (conn && !conn._marca){ const env = conn.send.bind(conn); conn.send = m => { conn.sentAt = Date.now(); return env(m); }; conn._marca = true; }
+  return conn;
+}
+function batida(conn){ if (conn && conn.open && Date.now() - (conn.sentAt || 0) >= BATIDA - 500) conn.send({t: 'ping'}); }
+const ICE = [
+  {urls: 'stun:stun.relay.metered.ca:80'},
+  {urls: ['turn:global.relay.metered.ca:80', 'turn:global.relay.metered.ca:80?transport=tcp',
+          'turn:global.relay.metered.ca:443', 'turns:global.relay.metered.ca:443?transport=tcp'],
+   username: '905f83df5d1e1e1c1c0b371e', credential: 'e/IKH1/HWYj5KYm7'},
+  {urls: 'stun:stun.l.google.com:19302'},
+  {urls: 'stun:stun.cloudflare.com:3478'},
+  {urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp'}
+];
+function peerOpts(){
+  const ps = PARAMS.get('ps');
+  if (!ps) return {debug: 0, config: {iceServers: ICE}};
+  const [host, port] = ps.split(':');
+  return {host, port: +port, path: '/', secure: false, debug: 0, config: {iceServers: ICE}};
+}
+function inviteUrl(code){
+  const u = new URL(location.pathname, location.origin);
+  u.searchParams.set('sala', code);
+  if (PARAMS.get('ps')) u.searchParams.set('ps', PARAMS.get('ps'));
+  return u.toString();
+}
+function loadScript(src){
+  return new Promise((ok, fail) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  });
+}
+async function loadNet(){ await loadScript('vendor/peerjs.min.js'); await loadScript('vendor/qrcode.js'); }
+
+// o convidado recebe só a própria mão; o monte não vai
+function view(p){ return {...S, pool: null, hands: S.hands.map((h, i) => i === p ? h : h.length)}; }
+function sync(){
+  if (!NET || NET.role !== 'host') return;
+  const ev = NET.out; NET.out = [];
+  if (S && NET.conn && NET.conn.open) NET.conn.send({t: 'state', s: view(1), g: {names: G.names}, ev});
+}
+function applyState(m){
+  if (NET){ NET.gotState = true; clearTimeout(NET.t3); }
+  G.names = m.g.names;
+  const wasNew = !S;
+  S = m.s;
+  S.hands = S.hands.map(h => Array.isArray(h) ? h : []);
+  if (S.ended){ if (OV !== 'end') showEnd(); }
+  else if (OV) hideOverlay();
+  render();
+  if (wasNew) SFX.join();
+  for (const [name, ...args] of m.ev || []) { try { FXFN[name](...args); } catch (e) {} }
+  keepAwake();
+}
+
+async function createRoom(name, opts){
+  overlay(`<div class="panel">${LOGO}<div class="big">Criando a sala…</div></div>`, 'net');
+  try { await loadNet(); } catch (e) { return netError('Não consegui carregar a parte online. Abra o jogo com internet uma vez e tente de novo.'); }
+  MODE = 'online'; ME = 0;
+  G.names = [name, 'Convidado']; G.starter = 0;
+  const code = novoCodigo();
+  const peer = new Peer(PREFIXO + code, peerOpts());
+  NET = {role: 'host', peer, conn: null, code, out: [], last: 0, opts, send: m => NET.conn && NET.conn.open && NET.conn.send(m)};
+  peer.on('open', () => showLobby());
+  peer.on('error', err => {
+    if (err.type === 'unavailable-id'){ peer.destroy(); createRoom(name, opts); }
+    else if (!S) netError(netMsg(err));
+  });
+  peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => peer.reconnect(), 1000); });
+  peer.on('connection', conn => {
+    marca(conn);
+    if (NET.conn && NET.conn.open && Date.now() - NET.last < QUEDA){
+      conn.on('open', () => { conn.send({t: 'full'}); setTimeout(() => conn.close(), 600); });
+      return;
+    }
+    NET.conn = conn; NET.last = Date.now();
+    conn.on('data', m => onHostData(conn, m));
+    conn.on('close', () => { if (NET.conn === conn){ NET.conn = null; onDrop(); } });
+  });
+}
+function onHostData(conn, m){
+  if (!m || conn !== NET.conn) return;
+  NET.last = Date.now();
+  if (m.t === 'ping') return;
+  if (m.t === 'hello'){
+    G.names[1] = String(m.name || 'Convidado').slice(0, 14);
+    SFX.join(); keepAwake();
+    if (!S) newMatch(NET.opts);
+    else if (S.ended) showEnd();
+    else { hideOverlay(); render(); }
+    sync();
+  } else if (m.t === 'act' && m.a) act(1, m.a);
+  else if (m.t === 'react' && S && m.e in REACOES && Date.now() - (NET.lastReact || 0) >= 500){ NET.lastReact = Date.now(); showReact(1, m.e); }
+}
+
+async function joinRoom(code, name){
+  overlay(`<div class="panel">${LOGO}<div class="big">Entrando na sala ${esc(code)}…</div><button class="btn leave">Cancelar</button></div>`, 'net');
+  $('#overlay .leave').onclick = leave;
+  try { await loadNet(); } catch (e) { return netError('Não consegui carregar a parte online. Confira a internet.'); }
+  MODE = 'online'; ME = 1;
+  store.set('qbafo-nome', name);
+  const peer = new Peer(undefined, peerOpts());
+  NET = {role: 'guest', peer, conn: null, code, name, last: 0, send: m => NET.conn && NET.conn.open && NET.conn.send(m)};
+  NET.t1 = setTimeout(() => { if (!peer.open) netError('O servidor de conexão não respondeu. Confira a internet deste celular e tente de novo.', true); }, 12000);
+  peer.on('open', () => { clearTimeout(NET.t1); connectToHost(); });
+  peer.on('error', err => netError(err.type === 'peer-unavailable'
+    ? 'Sala não encontrada. Confira o código, ou peça para a outra pessoa criar uma sala nova.' : netMsg(err), err.type !== 'peer-unavailable'));
+  peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => peer.reconnect(), 1000); });
+}
+function connectToHost(){
+  if (!NET || NET.role !== 'guest' || NET.peer.destroyed) return;
+  if (NET.peer.disconnected) NET.peer.reconnect();
+  const conn = marca(NET.peer.connect(PREFIXO + NET.code, {reliable: true, serialization: 'json'}));
+  NET.conn = conn;
+  const falha = () => {
+    if (NET.conn !== conn || NET.gotState) return;
+    clearTimeout(NET.t2); NET.conn = null; try { conn.close(); } catch (e) {}
+    netError('Os celulares se encontraram, mas não conseguiram se ligar. A rede de um deles pode estar bloqueando a conexão. Tentem de novo e, se continuar, troquem a rede de um dos celulares (Wi-Fi ou dados móveis).', true);
+  };
+  clearTimeout(NET.t2); NET.gotState = false;
+  NET.t2 = setTimeout(() => { if (!conn.open) falha(); }, 15000);
+  conn.on('iceStateChanged', st => { if (st === 'failed') falha(); });
+  conn.on('open', () => {
+    clearTimeout(NET.t2); NET.last = Date.now(); conn.send({t: 'hello', name: NET.name});
+    NET.t3 = setTimeout(() => { if (NET.conn === conn && !NET.gotState) netError('Os celulares se ligaram, mas a sala não respondeu. Confira se quem criou a sala está com o jogo aberto na tela.', true); }, 8000);
+  });
+  conn.on('data', m => {
+    NET.last = Date.now();
+    if (m && m.t === 'state') applyState(m);
+    else if (m && m.t === 'full') netError('Essa sala já tem dois jogadores.');
+    else if (m && m.t === 'react' && S && m.e in REACOES) showReact(0, m.e);
+  });
+  conn.on('close', () => { if (NET.conn === conn){ NET.conn = null; onDrop(); } });
+}
+function onDrop(){
+  if (!NET) return;
+  if (NET.role === 'guest'){
+    overlay(`<div class="panel">${LOGO}<div class="big">A conexão caiu</div>
+      <div class="muted">Confira a internet dos dois celulares. A partida continua de onde parou.</div>
+      <button class="btn primary retry">Reconectar</button><button class="btn leave">Sair da sala</button></div>`, 'net');
+    $('#overlay .retry').onclick = () => { overlay(`<div class="panel">${LOGO}<div class="big">Reconectando…</div></div>`, 'net'); connectToHost(); };
+    $('#overlay .leave').onclick = leave;
+  } else if (S){
+    showLobby(`${nm(1)} saiu da partida. Quando abrir o link de novo, o jogo continua de onde parou.`);
+  }
+}
+function netMsg(err){
+  if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(err.type))
+    return 'Sem conexão com o servidor. O modo 2 celulares precisa de internet para conectar.';
+  if (err.type === 'browser-incompatible') return 'Este navegador não suporta o modo 2 celulares.';
+  return 'Algo deu errado na conexão (' + err.type + ').';
+}
+function netError(msg, retry){
+  overlay(`<div class="panel">${LOGO}<div class="big">Ops</div><div class="muted">${esc(msg)}</div>
+    ${retry ? '<button class="btn primary again-net">Tentar de novo</button>' : ''}
+    <button class="btn ${retry ? '' : 'primary'} leave">Voltar ao início</button></div>`, 'net');
+  const again = $('#overlay .again-net');
+  if (again) again.onclick = () => location.reload();
+  $('#overlay .leave').onclick = leave;
+}
+function leave(){
+  try { NET && NET.peer && NET.peer.destroy(); } catch (e) {}
+  location.href = location.pathname + (PARAMS.get('ps') ? '?ps=' + PARAMS.get('ps') : '');
+}
+function showLobby(aviso){
+  const url = inviteUrl(NET.code);
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  const zap = 'https://wa.me/?text=' + encodeURIComponent('Bora jogar DECIDA? Caso, transo, mato ou beijo (+18). Entra na minha sala: ' + url);
+  overlay(`<div class="panel">${LOGO}
+    <div class="muted">${aviso ? esc(aviso) : 'Mostre o código só para quem você quer na partida: a pessoa aponta a câmera, ou abre o link.'}</div>
+    <div class="qr">${q.createSvgTag({cellSize: 4, margin: 2, scalable: true})}</div>
+    <div class="muted">Código da sala</div>
+    <div class="code">${esc(NET.code)}</div>
+    <div class="row"><a class="btn zap" href="${zap}" target="_blank" rel="noopener">WhatsApp</a><button class="btn copy">Copiar link</button></div>
+    <div><b>Aguardando o outro jogador</b><span class="dots"></span></div>
+    <button class="btn leave">Cancelar</button></div>`, 'lobby');
+  $('#overlay .copy').onclick = async e => {
+    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copiado!'; }
+    catch (err) { prompt('Copie o link:', url); }
+  };
+  $('#overlay .leave').onclick = leave;
+}
+setInterval(() => {
+  if (!NET || !NET.conn || !NET.conn.open) return;
+  try { batida(NET.conn); } catch (e) {}
+  if (Date.now() - (NET.last || Date.now()) > QUEDA){
+    const c = NET.conn; NET.conn = null;
+    try { c.close(); } catch (e) {}
+    onDrop();
+  }
+}, BATIDA);
+addEventListener('pagehide', () => { try { NET && NET.conn && NET.conn.close(); } catch (e) {} });
+let wake = null;
+async function keepAwake(){
+  try { if ('wakeLock' in navigator && document.visibilityState === 'visible' && !wake){
+    wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; });
+  } } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (S) keepAwake();
+  if (online() && NET && NET.role === 'guest' && S && !(NET.conn && NET.conn.open)) connectToHost();
+});
+
+// ================= Entrada: aviso + idade (a mesma do QBAFO) =================
+function ageGate(then){
+  if (store.get('qbafo-adulto') === 'sim') return then();
+  const ano = new Date().getFullYear();
+  const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  overlay(`<div class="panel">${LOGO}
+    <span class="badge18">18+</span>
+    <div class="warn18"><b>Conteúdo adulto.</b> O DECIDA faz parte do QBAFO: tem humor ácido e decisões de teor sexual.
+      É só para maiores de 18 anos. Se você tem menos de 18, feche esta página.</div>
+    <div class="muted">Sua data de nascimento</div>
+    <div class="dob">
+      <select id="dd" aria-label="Dia"><option value="">Dia</option>${Array.from({length: 31}, (_, i) => `<option>${i + 1}</option>`).join('')}</select>
+      <select id="mm" aria-label="Mês"><option value="">Mês</option>${meses.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select>
+      <select id="yy" aria-label="Ano"><option value="">Ano</option>${Array.from({length: 100}, (_, i) => `<option>${ano - i}</option>`).join('')}</select>
+    </div>
+    <div class="err" id="ageErr"></div>
+    <button class="btn primary" id="ageBtn">Entrar</button>
+    <div class="muted" style="font-size:12px">A data só é conferida neste aparelho. Ela não é guardada nem enviada para lugar nenhum.</div></div>`, 'age');
+  $('#ageBtn').onclick = () => {
+    const d = +$('#dd').value, m = +$('#mm').value, y = +$('#yy').value;
+    if (!d || !m || !y){ $('#ageErr').textContent = 'Preencha dia, mês e ano.'; return; }
+    const nasc = new Date(y, m - 1, d);
+    if (nasc.getMonth() !== m - 1){ $('#ageErr').textContent = 'Essa data não existe.'; return; }
+    const hoje = new Date();
+    let idade = hoje.getFullYear() - y;
+    if (hoje.getMonth() < m - 1 || (hoje.getMonth() === m - 1 && hoje.getDate() < d)) idade--;
+    if (idade < 18){
+      overlay(`<div class="panel">${LOGO}<div class="big">Este jogo é só para maiores de 18 anos.</div>
+        <div class="muted">Que tal jogar outra coisa? Até mais! 👋</div></div>`, 'blocked');
+      return;
+    }
+    store.set('qbafo-adulto', 'sim');
+    then();
+  };
+}
+
+// ================= Entrada: senha (a mesma do QBAFO) =================
+async function unlock(pass){
+  const res = await fetch('cartas.trancado', {cache: 'no-cache'});
+  if (!res.ok) throw new Error('sem-arquivo');
+  const box = await res.json();
+  if (box.app !== 'qbafo') throw new Error('formato');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: unb64(box.salt), iterations: box.iter || ITER},
+    base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  try { await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(box.iv)}, key, unb64(box.data)); }
+  catch (e) { throw new Error('senha'); }
+}
+function rememberedPass(){
+  try { const r = JSON.parse(store.get('qbafo-senha') || 'null'); if (r && r.exp > Date.now()) return r.p; } catch (e) {}
+  store.del('qbafo-senha');
+  return null;
+}
+async function passGate(then){
+  const saved = rememberedPass();
+  if (saved){
+    overlay(`<div class="panel">${LOGO}<div class="big">Destrancando…</div></div>`, 'pass');
+    try { await unlock(saved); return then(); }
+    catch (e) { store.del('qbafo-senha'); }
+  }
+  overlay(`<div class="panel">${LOGO}
+    <div class="muted">Digite a senha do QBAFO.</div>
+    <input type="password" id="pw" placeholder="Senha" autocomplete="current-password">
+    <label class="check"><input type="checkbox" id="rem" checked> Lembrar neste celular por ${LEMBRAR_DIAS} dias</label>
+    <div class="err" id="pwErr"></div>
+    <button class="btn primary" id="pwBtn">Destrancar</button>
+    <div class="muted" style="font-size:12px">Foi convidado para uma partida? Abra o link ou o QR code da sala: quem entra por convite não precisa de senha.</div></div>`, 'pass');
+  const go = async () => {
+    const p = $('#pw').value;
+    if (!p){ $('#pwErr').textContent = 'Digite a senha.'; return; }
+    $('#pwBtn').disabled = true; $('#pwBtn').textContent = 'Destrancando…'; $('#pwErr').textContent = '';
+    try {
+      await unlock(p);
+      if ($('#rem').checked) store.set('qbafo-senha', JSON.stringify({p, exp: Date.now() + LEMBRAR_DIAS * 864e5}));
+      then();
+    } catch (e) {
+      $('#pwErr').textContent = e.message === 'senha' ? 'Senha incorreta.' : 'Não consegui conferir a senha. Confira a internet e tente de novo.';
+      $('#pwBtn').disabled = false; $('#pwBtn').textContent = 'Destrancar';
+    }
+  };
+  $('#pwBtn').onclick = go;
+  $('#pw').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+
+// ================= Tela inicial =================
+function savedCats(){
+  try { const c = JSON.parse(store.get('decida-cats') || 'null'); if (Array.isArray(c)){ const ok = c.filter(x => CATS[x]); if (ok.length) return ok; } } catch (e) {}
+  return Object.keys(CATS);
+}
+function startScreen(){
+  const nome = store.get('qbafo-nome') || '';
+  let cats = savedCats(), tox = store.get('decida-toxico') === '1';
+  overlay(`<div class="panel">${LOGO}
+    <div class="muted">Caso, transo, mato ou beijo · para 2 · +18</div>
+    <div class="themes tox-pick" role="radiogroup" aria-label="Cartas brancas">
+      <button data-tox="0">🎭 Artistas</button><button data-tox="1">☢️ Tóxico</button>
+    </div>
+    <div class="stack" id="catsBox">
+      <div class="muted">Quem entra nas cartas brancas</div>
+      <div class="chips">${Object.keys(CATS).map(k => `<button data-cat="${k}">${CATS[k].nome}</button>`).join('')}</div>
+    </div>
+    <div class="muted" id="toxInfo" hidden>☢️ Sem lista: quem joga a carta branca escreve o nome que quiser. Ex, crush, chefe, amigo do grupo… responsabilidade de vocês 😈</div>
+    <div class="themes" role="tablist" aria-label="Modo">
+      <button data-mode-pick="mesa">📱 1 celular</button><button data-mode-pick="online">📲 2 celulares</button>
+    </div>
+    <div class="stack" id="modeMesa">
+      <div class="muted">Celular deitado na mesa entre os dois · funciona sem internet</div>
+      <input id="n2" maxlength="14" placeholder="Jogador de cima">
+      <input id="n1" maxlength="14" placeholder="Jogador de baixo">
+      <button class="btn primary" id="startBtn">Começar</button>
+    </div>
+    <div class="stack" id="modeOnline" hidden>
+      <div class="muted">Cada um no seu celular · precisa de internet só para conectar</div>
+      <input id="myName" maxlength="14" placeholder="Seu nome" value="${esc(nome)}">
+      <button class="btn primary" id="createBtn">Criar sala</button>
+      <div class="or">ou entre com um código</div>
+      <div class="row"><input id="codeIn" maxlength="5" placeholder="Código" autocapitalize="characters" autocomplete="off"><button class="btn" id="enterBtn">Entrar</button></div>
+    </div>
+    <div class="rules">
+      <b>Como jogar:</b> quem decide joga uma carta de decisão:
+      <b>💍 CASO</b>, <b>🔥 TRANSO</b>, <b>🔪 MATO</b> ou <b>💋 BEIJO</b>.
+      Em seguida o outro joga uma <b>carta branca</b> com um nome, e pronto: é com essa pessoa. A vez alterna.<br>
+      • Cada um tem as 4 decisões; usou todas, elas voltam<br>
+      • Cartas brancas: ${MAO} na mão, com 🔄 Trocar uma vez por vez<br>
+      • <b>☢️ Tóxico:</b> as cartas brancas vêm em branco e o nome é escrito na hora<br>
+      • Toquem em <b>Encerrar</b> para ver quem casou, transou, matou e beijou quem</div>
+    ${prefs()}
+    <a class="btn" href="./">🃏 Voltar para o QBAFO</a></div>`, 'start');
+  const paint = () => {
+    document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', cats.includes(b.dataset.cat)));
+    document.querySelectorAll('[data-tox]').forEach(b => b.classList.toggle('on', (b.dataset.tox === '1') === tox));
+    $('#catsBox').hidden = tox; $('#toxInfo').hidden = !tox;
+  };
+  document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+    const k = b.dataset.cat;
+    if (cats.includes(k)){ if (cats.length > 1) cats = cats.filter(x => x !== k); }
+    else cats.push(k);
+    store.set('decida-cats', JSON.stringify(cats)); paint();
+  });
+  document.querySelectorAll('[data-tox]').forEach(b => b.onclick = () => { tox = b.dataset.tox === '1'; store.set('decida-toxico', tox ? '1' : '0'); paint(); });
+  paint();
+  const pickMode = m => {
+    $('#modeMesa').hidden = m !== 'mesa'; $('#modeOnline').hidden = m !== 'online';
+    document.querySelectorAll('[data-mode-pick]').forEach(b => b.classList.toggle('on', b.dataset.modePick === m));
+    store.set('decida-modo', m);
+  };
+  document.querySelectorAll('[data-mode-pick]').forEach(b => b.onclick = () => pickMode(b.dataset.modePick));
+  pickMode(store.get('decida-modo') === 'online' ? 'online' : 'mesa');
+  const opts = () => ({cats: cats.slice(), tox});
+  $('#startBtn').onclick = () => {
+    SFX.unlock(); MODE = 'mesa';
+    G.names = [$('#n1').value.trim() || 'Jogador de baixo', $('#n2').value.trim() || 'Jogador de cima'];
+    G.starter = 0; newMatch(opts());
+  };
+  const meuNome = () => { const n = $('#myName').value.trim() || 'Jogador'; store.set('qbafo-nome', n); return n; };
+  $('#createBtn').onclick = () => { SFX.unlock(); createRoom(meuNome(), opts()); };
+  $('#codeIn').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+  $('#enterBtn').onclick = () => {
+    const c = $('#codeIn').value;
+    if (c.length !== 5){ $('#codeIn').focus(); return; }
+    SFX.unlock(); joinRoom(c, meuNome());
+  };
+  bindPrefs();
+}
+function joinScreen(code){
+  overlay(`<div class="panel">${LOGO}
+    <div class="big">Convite para a sala <b>${esc(code)}</b></div>
+    <input id="myName" maxlength="14" placeholder="Seu nome" value="${esc(store.get('qbafo-nome') || '')}">
+    <button class="btn primary" id="joinBtn">Entrar na sala</button>
+    ${prefs()}</div>`, 'join');
+  $('#joinBtn').onclick = () => { SFX.unlock(); joinRoom(code, $('#myName').value.trim() || 'Convidado'); };
+  bindPrefs();
+}
+function prefs(){
+  return `<div class="row">
+    <div class="themes"><button data-theme-pick="dark">🌙</button><button data-theme-pick="light">☀️</button></div>
+    <div class="themes"><button data-sound-pick="on">🔊</button><button data-sound-pick="off">🔇</button></div></div>`;
+}
+function bindPrefs(){
+  const paint = () => {
+    document.querySelectorAll('[data-theme-pick]').forEach(b => b.classList.toggle('on', b.dataset.themePick === document.documentElement.dataset.theme));
+    document.querySelectorAll('[data-sound-pick]').forEach(b => b.classList.toggle('on', (b.dataset.soundPick === 'on') === SFX.on));
+  };
+  document.querySelectorAll('[data-theme-pick]').forEach(b => b.onclick = () => { setTheme(b.dataset.themePick); paint(); });
+  document.querySelectorAll('[data-sound-pick]').forEach(b => b.onclick = () => { SFX.set(b.dataset.soundPick === 'on'); paint(); });
+  paint();
+}
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#f6f2fb' : '#16121f';
+  store.set('qbafo-tema', t);
+}
+
+// ================= Início =================
+(function boot(){
+  let t = store.get('qbafo-tema');
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  setTheme(t);
+  const sala = (PARAMS.get('sala') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+  if (sala) ageGate(() => joinScreen(sala));
+  else ageGate(() => passGate(startScreen));
+})();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
