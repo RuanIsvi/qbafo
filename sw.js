@@ -1,6 +1,6 @@
 // Service worker do QBAFO: guarda o jogo no celular para funcionar sem internet.
 // Ao publicar uma versão nova, mude o número em VERSAO para os celulares baixarem a atualização.
-const VERSAO = 'qbafo-v13';
+const VERSAO = 'qbafo-v14';
 const ARQUIVOS = [
   './', './index.html', './qbafo.html', './decida.html', './trancar.html', './glass.css', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
@@ -24,6 +24,19 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(VERSAO).then(async cache => {
       try { const res = await fetch(req); if (res.ok) cache.put(req, res.clone()); return res; }
       catch (err) { return (await cache.match(req, {ignoreSearch: true})) || Response.error(); }
+    }));
+    return;
+  }
+  // As páginas (menu e jogos): primeiro a versão da internet, para atualização aparecer na hora;
+  // sem internet (ou se demorar mais de 4 s), abre a guardada.
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')){
+    e.respondWith(caches.open(VERSAO).then(async cache => {
+      const guardado = () => cache.match(req, {ignoreSearch: true}).then(r => r || cache.match('./index.html'));
+      try {
+        const res = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(() => no(new Error('lento')), 4000))]);
+        if (res.ok){ cache.put(req, res.clone()); return res; }
+        return (await guardado()) || res;
+      } catch (err) { return (await guardado()) || Response.error(); }
     }));
     return;
   }
