@@ -7,10 +7,11 @@ Conteúdo adulto: a entrada pede a data de nascimento e uma senha.
 No modo online, o botão **😀 Reagir** (ao lado de Encerrar partida) abre 12 emojis. A reação aparece nos dois celulares, saindo do lado de quem mandou. Não vale ponto: as risadas continuam nos botões de 0 a 3.
 
 ## DECIDA (`decida.html`)
-Caso, transo, mato ou beijo, para 2 (1 celular ou 2 celulares). Um joga a carta de decisão (💍 CASO lilás, 🔥 TRANSO vermelha, 🔪 MATO preta, 💋 BEIJO rosa) e o outro joga uma carta branca com um nome: artistas de novela (homens e mulheres) e do cinema internacional, ou, no modo **☢️ Tóxico**, um nome escrito na hora. Usa a mesma entrada +18 e a mesma senha do QBAFO; o atalho fica na tela inicial do QBAFO. As listas de nomes ficam no começo do script, em `CATS`.
+Caso, transo, mato ou beijo, para 2 (1 celular ou 2 celulares). Um joga a carta de decisão (💍 CASO lilás, 🔥 TRANSO vermelha, 🔪 MATO preta, 💋 BEIJO rosa) e o outro joga uma carta branca com um nome: artistas de novela (homens e mulheres) e do cinema internacional, ou, no modo **☢️ Tóxico**, um nome escrito na hora. Usa a mesma entrada +18 e a mesma senha do QBAFO; o atalho fica no menu. As listas de nomes ficam no começo do script, em `CATS`.
 
 ## Arquivos
-- `index.html` – o jogo
+- `index.html` – menu "ÁREA 🔞🔥" com o aviso +18 e a escolha do jogo
+- `qbafo.html` – o jogo QBAFO (cartas de completar frases)
 - `decida.html` – o jogo DECIDA
 - `trancar.html` – ferramenta que tranca a lista de cartas com a senha (não contém cartas)
 - `cartas.trancado` – as cartas trancadas (gerado pela ferramenta; sem a senha, ilegível)
@@ -28,4 +29,4 @@ A lista aberta de cartas (`cartas-qbafo.txt`) **nunca** vai para este repositór
 3. Suba o `cartas.trancado` novo aqui, no lugar do anterior.
 
 ## Publicar uma atualização do jogo
-Ao mudar `index.html`, troque também `VERSAO` em `sw.js` (por exemplo, `qbafo-v2`).
+Ao mudar qualquer página, troque também `VERSAO` em `sw.js` (por exemplo, `qbafo-v2`).

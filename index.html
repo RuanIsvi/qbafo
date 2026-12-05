@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#16121f">
-<title>QBAFO</title>
+<title>ÁREA 🔞🔥</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -13,1070 +13,140 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="QBAFO">
+<script>
+  // Links de convite antigos (/?sala=XXXXX) eram do QBAFO: manda para a página do jogo
+  if (new URLSearchParams(location.search).get('sala')) location.replace('qbafo.html' + location.search);
+</script>
 <style>
-:root{--bg:#16121f;--panel:#241d33;--line:#3a2f52;--ink:#f4f0fa;--muted:#a99fbd;--accent:#ff218c;--ok:#1fbf6a;--bad:#ff4d4d;--veil:rgba(22,18,31,.78)}
-:root[data-theme="light"]{--bg:#f6f2fb;--panel:#ffffff;--line:#d9cfe8;--ink:#1e1830;--muted:#6b5f82;--veil:rgba(246,242,251,.85)}
+:root{--bg:#16121f;--panel:#241d33;--line:#3a2f52;--ink:#f4f0fa;--muted:#a99fbd;--accent:#ff218c;--bad:#ff4d4d}
+:root[data-theme="light"]{--bg:#f6f2fb;--panel:#ffffff;--line:#d9cfe8;--ink:#1e1830;--muted:#6b5f82}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{overflow:hidden;user-select:none}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;color:inherit}
-button:disabled{opacity:.35;cursor:default}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
 [hidden]{display:none !important}
-.muted{color:var(--muted);font-size:14px}
-.btn{padding:14px 10px;font-weight:800;font-size:16px;background:var(--panel);border:1px solid var(--line)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-a.btn{text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:center;border-radius:14px}
-a.btn.zap{background:#25D366;border-color:#25D366;color:#06301a}
-
-.app{display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr);height:100%;max-width:560px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom))}
-
-/* lados */
-.side{min-width:0;padding:8px 8px 10px;border-radius:18px;border:2px solid transparent;transition:background .3s,border-color .3s;display:flex;flex-direction:column;gap:8px}
-.side.top{transform:rotate(180deg)}
-.app.online .side.top{transform:none}
-.side.act{background:rgba(255,33,140,.08);border-color:rgba(255,33,140,.55)}
-.side.judge{background:rgba(31,191,106,.07);border-color:rgba(31,191,106,.5)}
-.head{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 4px}
-.head .nm{font-weight:800;font-size:16px}
-.tag{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:var(--accent)}
-.tag.j{background:var(--ok)}
-.head .pts{margin-left:auto;background:var(--panel);border:1px solid var(--line);padding:3px 10px;border-radius:999px;font-weight:800}
-.wait{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:14px;padding:2px 4px;min-height:40px}
-.minis{display:flex;flex:none}
-.minis i{width:16px;height:24px;border-radius:4px;background:repeating-linear-gradient(135deg,#2c2440 0 4px,#3a2f52 4px 8px);border:1px solid #6a5a8e;margin-left:-8px}
-.minis i:first-child{margin-left:0}
-
-/* cartas de continuação (bandeira lésbica) */
-.hand-wrap{position:relative}
-.hand{display:flex;gap:8px;overflow-x:auto;padding:14px 10px 8px;scrollbar-width:none}
-.hand::-webkit-scrollbar{display:none}
-.tc{width:108px;height:148px;flex:none;border-radius:12px;padding:16px 7px;position:relative;border:2px solid #fff;color:#1a1a1a;font-size:12px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;
-  background:linear-gradient(#D52D00 0 7px,#FF9A56 7px 13px,#fff 13px calc(100% - 13px),#D362A4 calc(100% - 13px) calc(100% - 7px),#A30262 calc(100% - 7px));box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
-.tc.pick{cursor:pointer}
-.tc.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--accent),0 8px 18px rgba(0,0,0,.45)}
-.tc .num{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
-.tc .chili{position:absolute;bottom:2px;right:5px;font-size:11px}
-.tc.back{background:repeating-linear-gradient(135deg,#2c2440 0 8px,#3a2f52 8px 16px);border-color:#6a5a8e;color:#fff;font-size:34px;font-weight:900}
-.reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--veil);border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;padding:8px}
-.ctrl{display:flex;gap:8px}
-.ctrl > *{flex:1}
-.go{background:var(--accent);color:#fff;font-weight:900;font-size:18px;padding:14px 8px;border-radius:16px}
-.ctrl .swap{flex:0 0 auto;padding:14px 14px;border-radius:16px;font-weight:800;font-size:15px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
-.ctrl .swap:disabled{opacity:.4}
-.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.rate button{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px}
-.rate button b{font-size:30px;line-height:1}
-.rate button.r3{background:var(--accent);border-color:var(--accent);color:#fff}
-.app.online .side.top .hand-wrap,.app.online .side.top .ctrl,.app.online .side.top .rate{display:none}
-
-/* centro */
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .45s ease;min-height:0;padding:4px 8px;overflow:hidden}
-.center.flip{transform:rotate(180deg)}
-.status{font-size:14px;font-weight:700;color:var(--muted);text-align:center}
-.sc{width:100%;max-width:360px;border-radius:20px;padding:20px 18px 16px;position:relative;color:#1a1a1a;font-size:19px;font-weight:800;line-height:1.32;text-align:left;
-  border:6px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#078D70,#26CEAA,#98E8C1,#7BADE2,#5049CC,#3D1A78) border-box;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.sc .blank{display:inline-block;width:64px;border-bottom:3px solid #1a1a1a;margin:0 3px}
-.sc .fill{color:#d6006f}
-.sc .pill{position:absolute;top:-14px;left:14px;background:#1a1a1a;color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;letter-spacing:.4px}
-.sc.flipin{animation:flipin .45s ease}
-@keyframes flipin{0%{transform:rotateX(80deg);opacity:.3}100%{transform:none;opacity:1}}
-.result{font-size:22px;font-weight:900;text-align:center;min-height:28px}
-.endbtn{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px}
-
-/* efeitos */
-#pop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:80}
-#pop.flip{transform:rotate(180deg)}
-#pop span{display:inline-block;white-space:nowrap;font-size:64px;font-weight:900;color:#fff;text-shadow:0 4px 0 var(--accent),0 8px 24px rgba(0,0,0,.6);opacity:0}
-#pop span.on{animation:pop 1s ease-out}
-@keyframes pop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.12)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
-#fx i{position:absolute;left:0;top:0;border-radius:1px;will-change:transform,opacity}
-
-/* telas */
-.overlay{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;justify-content:center;padding:24px;overflow-y:auto;align-items:flex-start}
-.overlay.on{display:flex}
-.overlay > *{margin:auto}
-.panel{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;text-align:center}
-.dual{display:flex;flex-direction:column;justify-content:space-around;align-items:center;min-height:100%;width:100%;gap:24px}
-.dual .flip{transform:rotate(180deg)}
-.dual .panel{gap:10px}
-.logo{display:flex;align-items:center;justify-content:center;gap:12px;font-size:48px;font-weight:900;letter-spacing:2px;color:var(--ink)}
-.logo img{width:70px;height:70px}
-.dual .logo{font-size:30px}.dual .logo img{width:44px;height:44px}
-.big{font-size:22px;font-weight:800}
+main{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:calc(24px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.area{margin:auto 0 0;text-align:center;font-size:40px;font-weight:900;letter-spacing:4px;line-height:1.1}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:64px;height:64px;flex:none}
+.brand h1{margin:0;font-size:30px;line-height:1.05;font-weight:900;letter-spacing:.5px}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.stripe{height:6px;border-radius:999px;background:linear-gradient(90deg,#078D70,#26CEAA,#98E8C1,#FFFFFF,#7BADE2,#5049CC,#3D1A78,#D52D00,#FF9A56,#D362A4,#A30262)}
+.games{display:grid;gap:12px}
+.game{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .15s}
+.game:active{transform:scale(.98)}
+.game .ico{width:58px;height:58px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.game h2{margin:0;font-size:20px;font-weight:900;letter-spacing:.3px}
+.game p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
+.game .go{margin-left:auto;font-size:22px;color:var(--accent);font-weight:900}
+.i-qbafo{background:linear-gradient(#078D70 0 14.3%,#26CEAA 0 28.6%,#98E8C1 0 42.9%,#FFFFFF 0 57.1%,#7BADE2 0 71.4%,#5049CC 0 85.7%,#3D1A78 0)}
+.i-decida{background:linear-gradient(#A874DC 0 25%,#E0201B 0 50%,#111111 0 75%,#FF5FA2 0)}
+.ico span{background:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.themes{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:14px}
+.themes button{flex:1;padding:10px;font-weight:700;background:transparent;color:var(--muted);border-radius:10px}
+.themes button.on{background:var(--accent);color:#fff}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-bottom:auto}
+/* aviso +18 */
+.gate{display:flex;flex-direction:column;gap:14px;text-align:center}
 .warn18{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;font-size:14px;line-height:1.5;color:var(--muted)}
 .warn18 b{color:var(--ink)}
-.badge18{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:17px;align-self:center;border:3px solid #fff}
 .dob{display:grid;grid-template-columns:1fr 1.4fr 1.2fr;gap:8px}
-select,input{font:inherit;padding:12px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center;width:100%}
+select{font:inherit;padding:12px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center;width:100%}
+.btn{padding:14px 10px;font-weight:800;font-size:16px;border-radius:14px;background:var(--accent);color:#fff}
 .err{color:var(--bad);font-weight:700;font-size:14px;min-height:18px}
-.themes{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:14px}
-.themes button{flex:1;padding:10px 4px;font-weight:700;background:transparent;color:var(--muted);font-size:14px}
-.themes button.on{background:var(--accent);color:#fff}
-.stack{display:flex;flex-direction:column;gap:12px}
-.row{display:flex;gap:10px}.row > *{flex:1;min-width:0}
-.or{color:var(--muted);font-size:13px}
-.check{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--muted)}
-.check input{width:auto}
-.rules{text-align:left;background:var(--panel);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--muted);line-height:1.5}
-.rules b{color:var(--ink)}
-.qr{background:#fff;border-radius:18px;padding:10px;width:230px;height:230px;margin:0 auto}
-.qr svg{width:100%;height:100%;display:block}
-.code{font-size:40px;font-weight:900;letter-spacing:10px;margin-top:-8px}
-.dots::after{content:'';animation:dots 1.4s steps(4) infinite}
-@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
-.score{display:flex;gap:10px;justify-content:center}
-.score div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 16px;min-width:120px}
-.score b{display:block;font-size:30px}
-.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:4px}
-@media (prefers-reduced-motion:reduce){.center,.sc.flipin,.tc{transition:none;animation:none}#pop span.on{animation:none;opacity:1}}
-/* reações (só com 2 celulares): botão ao lado do Encerrar, bandeja de emojis e balões que sobem de quem reagiu */
-.tools{display:flex;gap:8px;align-items:center;justify-content:center}
-.reactbtn{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:800;padding:5px 12px 5px 10px;border-radius:999px;display:flex;align-items:center;gap:5px}
-.reactbtn b{font-size:18px;line-height:1}
-.reactbtn.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,33,140,.3)}
-.react-tray{position:fixed;z-index:71;left:0;top:0;display:grid;grid-template-columns:repeat(6,44px);gap:4px;padding:6px;border-radius:18px;
-  background:var(--solid,var(--panel));border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.react-tray button{width:44px;height:44px;font-size:26px;line-height:1;padding:0;background:transparent;border-radius:12px}
-.react-tray button:active{background:rgba(255,33,140,.18);transform:scale(.9)}
-.bubble{position:fixed;left:0;top:0;z-index:96;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;
-  animation:bubble 2.4s ease-out forwards;will-change:transform,opacity}
-.bubble b{font-size:46px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
-.bubble span{font-size:12px;font-weight:800;background:var(--solid,var(--panel));border:1px solid var(--line);padding:1px 8px;border-radius:999px;
-  max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@keyframes bubble{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}12%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.15)}
-  22%{transform:translate(var(--x),var(--y)) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + var(--dy))) scale(1)}}
-@media (prefers-reduced-motion:reduce){.bubble{animation:bubbleFade 2.4s linear forwards;transform:translate(var(--x),var(--y))}
-  @keyframes bubbleFade{0%,80%{opacity:1}100%{opacity:0}}}
+.muted{color:var(--muted);font-size:14px}
 </style>
 <link rel="stylesheet" href="glass.css">
 </head>
 <body>
-<div class="app" id="app">
-  <section class="side top" id="side1"></section>
-  <div class="center" id="center">
-    <div class="status" id="status"></div>
-    <div class="sc" id="card"></div>
-    <div class="result" id="result"></div>
-    <div class="tools">
-      <button class="reactbtn" id="reactBtn" aria-label="Mandar reação" aria-expanded="false" hidden><b>😀</b>Reagir</button>
-      <button class="endbtn" id="endBtn">Encerrar partida</button>
-    </div>
+<main>
+  <div class="area">ÁREA 🔞🔥</div>
+  <div class="brand">
+    <img src="icons/icon.svg" alt="">
+    <div><h1>Só para adultos</h1><p>Jogos para 2 · num celular só ou cada um no seu</p></div>
   </div>
-  <section class="side bottom" id="side0"></section>
-</div>
-<div class="overlay on" id="overlay"></div>
-<div class="react-tray" id="reactTray" role="menu" aria-label="Reações" hidden></div>
-<div id="pop"><span></span></div>
-<div id="fx"></div>
+  <div class="stripe"></div>
 
-<script>
-// ================= Configuração =================
-const MAO = 7;                  // cartas por mão; ao acabar, recebe mais 7
-const PAUSA = 2600;             // tempo mostrando as risadas antes da próxima vez
-const LEMBRAR_DIAS = 30;        // por quanto tempo o celular lembra a senha
-const ITER = 600000;            // precisa ser igual ao da ferramenta trancar.html
+  <div class="games" id="games" hidden>
+    <a class="game" href="qbafo.html">
+      <div class="ico i-qbafo"><span>🃏</span></div>
+      <div><h2>QBAFO</h2><p>Cartas que completam frases. Quem completa escolhe, o outro dá as risadas.</p></div>
+      <div class="go">›</div>
+    </a>
+    <a class="game" href="decida.html">
+      <div class="ico i-decida"><span>💋</span></div>
+      <div><h2>DECIDA</h2><p>Caso, transo, mato ou beijo? Um decide, o outro joga o nome. Tem modo ☢️ tóxico.</p></div>
+      <div class="go">›</div>
+    </a>
+  </div>
 
-// ================= Utilidades =================
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} },
-  del(k){ try { localStorage.removeItem(k); } catch (e) {} }
-};
-const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-
-// ================= Estado =================
-const N = 2, next = p => (p + 1) % N;
-const G = {names: ['Jogador de baixo', 'Jogador de cima'], starter: 0};
-let DECK = null;      // cartas destrancadas (só no celular de quem tem a senha)
-let S = null;         // estado da partida
-let SEL = [], SEL_TURN = -1;
-let MODE = 'mesa', ME = 0, NET = null, OV = null;
-const online = () => MODE === 'online';
-const bottomP = () => online() ? ME : 0;
-const sideEl = p => $(p === bottomP() ? '#side0' : '#side1');
-const sideP = dom => dom === 0 ? bottomP() : next(bottomP());
-const judgeOf = () => next(S.cur);
-const actor = () => S.phase === 'judge' ? judgeOf() : S.cur;
-const flipView = () => !online() && S && actor() === 1;
-const RATES = [['😐', 'Nada'], ['🙂', 'Sorri'], ['😂', 'Ri'], ['🤣', 'Morri']];
-
-// ================= Encaixe das frases =================
-function adapt(txt, before, after){
-  const quoted = /["“]\s*$/.test(before) && /^\s*["”]/.test(after);
-  if (quoted){
-    const m = txt.match(/^"([^"]*)"$/);
-    if (m) txt = m[1];
-    else txt = txt.replace(/"([^"]*)"/g, '‘$1’');   // aspas dentro de aspas viram aspas simples
-  } else {
-    const start = !before.trim() || /[.!?]\s*$/.test(before);
-    if (!start && /^[A-ZÀ-Ý]([a-zà-ÿ]|\s)/.test(txt)) txt = txt[0].toLowerCase() + txt.slice(1);
-  }
-  if (/^\s*\./.test(after) && /\.$/.test(txt)) txt = txt.slice(0, -1);
-  return txt;
-}
-// junta preposição + artigo quando a lacuna vem logo depois de "de", "em", "por" ou "pra": de + o = do, em + um = num...
-const CONTRAI = {
-  de: {o: 'do', a: 'da', os: 'dos', as: 'das'},
-  em: {o: 'no', a: 'na', os: 'nos', as: 'nas', um: 'num', uma: 'numa', uns: 'nuns', umas: 'numas'},
-  por: {o: 'pelo', a: 'pela', os: 'pelos', as: 'pelas'},
-  pra: {o: 'pro', a: 'pra', os: 'pros', as: 'pras'},
-  para: {o: 'pro', a: 'pra', os: 'pros', as: 'pras'}
-};
-function contrair(antes, txt){
-  const m = antes.match(/(^|\s)(de|em|por|pra|para)\s$/i), a = txt.match(/^(o|a|os|as|um|uma|uns|umas)(?=\s)/);
-  if (!m || !a) return [antes, txt];
-  const j = CONTRAI[m[2].toLowerCase()][a[1]];
-  if (!j) return [antes, txt];
-  return [antes.slice(0, antes.length - m[2].length - 1), j + txt.slice(a[1].length)];
-}
-function phraseHTML(start, played){
-  const parts = start.t.split('___');
-  let h = '';
-  parts.forEach((part, i) => {
-    let antes = part;
-    const c = i < parts.length - 1 && played && played[i];
-    let fill = c ? adapt(c.t, part, parts[i + 1]) : null;
-    if (fill) [antes, fill] = contrair(antes, fill);
-    h += esc(antes);
-    if (i < parts.length - 1) h += fill ? `<span class="fill">${esc(fill)}</span>` : '<span class="blank"></span>';
-  });
-  return h;
-}
-
-// ================= Efeitos sincronizados =================
-const FXFN = {pop: (t, c) => pop(t, c), sfx: (k, a) => SFX[k](a), confetti: () => confetti(), flip: () => flipCard()};
-function fx(name, ...args){
-  try { FXFN[name](...args); } catch (e) {}
-  if (NET && NET.role === 'host') NET.out.push([name, ...args]);
-}
-
-// ================= Regras (modo mesa ou celular de quem criou a sala) =================
-function pools(){
-  const okI = [], okC = [];
-  DECK.ini.forEach((c, i) => { if (S.spicy || !c.s) okI.push(i); });
-  DECK.cont.forEach((c, i) => { if (S.spicy || !c.s) okC.push(i); });
-  return {okI, okC};
-}
-// ---- Combinar cartas com a frase ----
-// Cada carta pode ter temas (#sexo #rolo #familia #orgulho #vida). Uma carta "combina" com a frase
-// se divide algum tema com ela; falas entre aspas combinam ainda melhor com lacunas entre aspas.
-const QUANTAS_COMBINAM = 3;     // mínimo de cartas que combinam na mão de quem vai completar (4 no escolha 2)
-const temQuote = (start, k) => /["“]\s*$/.test(start.t.split('___')[k]);
-function nota(card, start){
-  const g = card.g || [], sg = start.g || [];
-  if (!g.length || !sg.length) return 0;
-  let n = g.some(t => sg.includes(t)) ? 2 : 0;
-  if (n && /^["“]/.test(card.t) && [...Array(start.n).keys()].some(k => temQuote(start, k))) n++;
-  return n;
-}
-const combina = (card, start) => nota(card, start) >= 2;
-const usaTemas = () => DECK.cont.some(c => c.g) && DECK.ini.some(c => c.g);
-function cardStart(i){ const c = DECK.ini[i]; return {id: i, t: c.t, n: c.n, s: !!c.s, g: c.g || null}; }
-function cardCont(i){ const c = DECK.cont[i]; return {id: i, t: c.t, s: !!c.s, g: c.g || null}; }
-
-function drawStart(hand){
-  if (!S.poolI.length) S.poolI = shuffle(pools().okI);
-  if (!usaTemas() || !hand || !hand.length) return cardStart(S.poolI.pop());
-  // olha algumas frases do topo e escolhe a que mais combina com a mão (com um pouco de sorte no meio)
-  const olhar = Math.min(5, S.poolI.length);
-  let best = -1, bestV = -1;
-  for (let k = 0; k < olhar; k++){
-    const pos = S.poolI.length - 1 - k, st = cardStart(S.poolI[pos]);
-    const v = hand.filter(c => combina(c, st)).length + Math.random() * 1.5;
-    if (v > bestV){ bestV = v; best = pos; }
-  }
-  return cardStart(S.poolI.splice(best, 1)[0]);
-}
-function drawContFit(start){
-  if (!S.poolC.length) drawCont(true);
-  for (let k = S.poolC.length - 1; k >= 0; k--){
-    if (combina(DECK.cont[S.poolC[k]], start)) return cardCont(S.poolC.splice(k, 1)[0]);
-  }
-  return null;
-}
-// garante que a mão de quem vai completar tenha algumas cartas que combinam com a frase
-function ajustarMao(p){
-  if (!usaTemas()) return;
-  const h = S.hands[p], st = S.start, meta = Math.min(QUANTAS_COMBINAM + st.n - 1, h.length);
-  let tem = h.filter(c => combina(c, st)).length;
-  const trocaveis = shuffle(h.filter(c => !combina(c, st)));
-  while (tem < meta && trocaveis.length){
-    const nova = drawContFit(st);
-    if (!nova) break;
-    const sai = trocaveis.pop();
-    h[h.indexOf(sai)] = nova;
-    S.poolC.unshift(sai.id);          // volta pro fundo do monte
-    tem++;
-  }
-}
-function drawCont(soEncher){
-  if (!S.poolC.length){
-    const inHand = new Set(S.hands.flat().map(c => c.id));
-    S.poolC = shuffle(pools().okC.filter(i => !inHand.has(i)));
-    if (!S.poolC.length) S.poolC = shuffle(pools().okC);
-  }
-  if (soEncher) return null;
-  return cardCont(S.poolC.pop());
-}
-function deal(p){ for (let k = 0; k < MAO; k++) S.hands[p].push(drawCont()); }
-
-function newMatch(opts){
-  S = {ver: opts.ver, spicy: opts.spicy, cur: G.starter, score: [0, 0], turn: 0, turnId: 0, phase: 'pick',
-       start: null, hands: [[], []], played: [], last: null, ended: false, log: '', revealed: false, poolI: [], poolC: []};
-  deal(0); deal(1);
-  startTurn();
-  hideOverlay();
-  render();
-}
-function startTurn(){
-  S.played = []; S.last = null; S.revealed = false; S.swapped = false; S.turnId++;
-  S.phase = 'pick';
-  S.log = '';
-  if (S.hands[S.cur].length < 2){
-    deal(S.cur);
-    S.log = `Mão nova para ${nm(S.cur)}: +${MAO} cartas!`;
-  }
-  S.start = drawStart(S.hands[S.cur]);
-  if (S.hands[S.cur].length < S.start.n){
-    deal(S.cur);
-    S.log = `Mão nova para ${nm(S.cur)}: +${MAO} cartas!`;
-  }
-  ajustarMao(S.cur);
-}
-// Trocar: devolve a mão inteira ao monte e recebe MAO cartas novas, uma vez por vez
-function doSwap(p){
-  if (S.ended || S.phase !== 'pick' || p !== S.cur || S.swapped || S.ver === 'cega') return;
-  const velhas = S.hands[p].map(c => c.id);
-  S.hands[p] = [];
-  const st = S.start, meta = usaTemas() ? QUANTAS_COMBINAM + st.n - 1 : 0;
-  for (let k = 0; k < meta; k++){ const c = drawContFit(st); if (c) S.hands[p].push(c); }
-  while (S.hands[p].length < MAO) S.hands[p].push(drawCont());
-  shuffle(S.hands[p]);
-  S.poolC.unshift(...velhas);
-  S.swapped = true;
-  S.log = `${nm(p)} trocou as cartas`;
-  fx('sfx', 'reveal');
-  render();
-}
-function doPlay(p, ids){
-  if (S.ended || S.phase !== 'pick' || p !== S.cur || !Array.isArray(ids) || ids.length !== S.start.n) return;
-  const h = S.hands[p], cards = ids.map(id => h.find(c => c.id === id));
-  if (cards.some(c => !c) || new Set(ids).size !== ids.length) return;
-  S.hands[p] = h.filter(c => !ids.includes(c.id));
-  S.played = cards;
-  S.phase = 'judge';
-  fx('sfx', 'play'); fx('flip');
-  render();
-}
-function doRate(p, n){
-  if (S.ended || S.phase !== 'judge' || p !== judgeOf() || ![0, 1, 2, 3].includes(n)) return;
-  S.score[S.cur] += n;
-  S.last = {n};
-  S.phase = 'rated';
-  fx('sfx', 'rate', n);
-  fx('pop', n ? `+${n} ${RATES[n][0]}` : `${RATES[0][0]} 0`, n === 3 ? '#1fbf6a' : null);
-  if (n === 3) fx('confetti');
-  render();
-  const id = S.turnId;
-  setTimeout(() => {
-    if (S && S.turnId === id && S.phase === 'rated'){ S.turn++; S.cur = next(S.cur); startTurn(); render(); sync(); }
-  }, PAUSA);
-}
-function act(p, a){
-  if (!S) return;
-  if (a.t === 'play') doPlay(p, a.ids);
-  else if (a.t === 'rate') doRate(p, a.n);
-  else if (a.t === 'swap') doSwap(p);
-  else if (a.t === 'end'){ S.ended = true; render(); showEnd(); }
-  else if (a.t === 'resume'){ S.ended = false; hideOverlay(); render(); }
-  else if (a.t === 'again'){ G.starter = next(G.starter); const o = {ver: S.ver, spicy: S.spicy}; newMatch(o); }
-  else if (a.t === 'reveal' && !online() && p === S.cur){ S.revealed = true; fx('sfx', 'reveal'); render(); }
-  sync();
-}
-function dispatch(p, a){
-  if (online() && NET.role === 'guest') NET.send({t: 'act', a});
-  else act(p, a);
-}
-const nm = p => G.names[p];
-
-// ================= Render =================
-function handHTML(p, mode){
-  // mode: 'pick' (selecionável, de frente) · 'blind' (selecionável, de costas) · 'show' (de frente, só olhar) · 'backs'
-  const h = S.hands[p];
-  return h.map(c => {
-    const i = SEL.indexOf(c.id), sel = i >= 0 && (mode === 'pick' || mode === 'blind');
-    const num = sel && S.start.n > 1 ? `<span class="num">${i + 1}</span>` : (sel ? '<span class="num">✓</span>' : '');
-    if (mode === 'blind' || mode === 'backs')
-      return `<div class="tc back ${mode === 'blind' ? 'pick' : ''} ${sel ? 'sel' : ''}" data-id="${c.id}">?${num}</div>`;
-    return `<div class="tc ${mode === 'pick' ? 'pick' : ''} ${sel ? 'sel' : ''}" data-id="${c.id}">${esc(c.t)}${c.s ? '<span class="chili">🌶️</span>' : ''}${num}</div>`;
-  }).join('');
-}
-
-function renderSide(p){
-  const el = sideEl(p);
-  const mine = !online() || p === ME;
-  const completer = S.cur === p, judge = judgeOf() === p;
-  const n = S.hands[p].length;
-  const picking = S.phase === 'pick' && completer, judging = S.phase === 'judge' && judge;
-  el.classList.toggle('act', !S.ended && picking);
-  el.classList.toggle('judge', !S.ended && judging);
-  const tag = picking ? '<span class="tag">COMPLETA</span>' : (judging ? '<span class="tag j">JUIZ</span>' : '');
-  let body = '';
-  const minis = `<div class="minis">${'<i></i>'.repeat(Math.min(n, 9))}</div>`;
-
-  if (mine && picking){
-    const need = S.start.n;
-    let mode;
-    if (S.ver === 'cega') mode = 'blind';
-    else mode = (online() || S.revealed) ? 'pick' : 'backs';
-    const veil = mode === 'backs' ? `<div class="reveal" data-act="reveal">Toque para ver suas cartas</div>` : '';
-    const label = S.ver === 'cega'
-      ? (SEL.length === need ? 'Revelar! 🙈' : `Toque em ${need === 2 ? '2 cartas' : '1 carta'} às cegas`)
-      : (SEL.length === need ? 'Completar! ✨' : `Escolha ${need === 2 ? '2 cartas (na ordem)' : '1 carta'}`);
-    const swap = mode === 'pick' ? `<button class="swap" data-act="swap" ${S.swapped ? 'disabled' : ''}>🔄 ${S.swapped ? 'Trocou' : 'Trocar'}</button>` : '';
-    body = `<div class="hand-wrap"><div class="hand">${handHTML(p, mode)}</div>${veil}</div>
-      <div class="ctrl">${swap}<button class="go" data-act="play" ${SEL.length === need ? '' : 'disabled'}>${label}</button></div>`;
-  } else if (mine && judging){
-    body = `<div class="rate">${RATES.map(([e, t], i) => `<button class="r${i}" data-act="rate" data-n="${i}"><b>${e}</b>${t} · ${i}</button>`).join('')}</div>`;
-  } else if (online() && mine && S.ver === 'ver'){
-    body = `<div class="hand-wrap"><div class="hand">${handHTML(p, 'show')}</div></div>`;
-  } else {
-    const msg = !mine ? '' : (S.phase === 'pick' ? `${esc(nm(S.cur))} está escolhendo…` : S.phase === 'judge' ? `Aguardando as risadas de ${esc(nm(judgeOf()))}…` : '');
-    body = `<div class="wait">${minis}<span>${n} carta${n === 1 ? '' : 's'}${msg ? ' · ' + msg : ''}</span></div>`;
-  }
-  el.innerHTML = `<div class="head"><span class="nm">${esc(nm(p))}</span>${tag}<span class="pts">😂 ${S.score[p]}</span></div>${body}`;
-}
-
-function render(){
-  if (!S) return;
-  if (SEL_TURN !== S.turnId || S.phase !== 'pick'){ if (SEL_TURN !== S.turnId) SEL = []; SEL_TURN = S.turnId; }
-  $('#app').classList.toggle('online', online());
-  for (let p = 0; p < N; p++) renderSide(p);
-  $('#center').classList.toggle('flip', flipView());
-  const st = S.phase === 'pick' ? `Vez de ${nm(S.cur)} completar` : S.phase === 'judge' ? `${nm(judgeOf())}, quantas risadas?` : `${nm(S.cur)} ganhou ${S.last.n} risada${S.last.n === 1 ? '' : 's'}`;
-  $('#status').textContent = S.log && S.phase === 'pick' ? S.log : st;
-  // prévia só para quem está escolhendo, no próprio celular, na versão vendo
-  const preview = S.phase === 'pick' && S.ver === 'ver' && (!online() || S.cur === ME) && (online() || S.revealed)
-    ? SEL.map(id => S.hands[S.cur].find(c => c.id === id)).filter(Boolean) : null;
-  const shown = S.phase === 'pick' ? preview : S.played;
-  const card = $('#card');
-  card.innerHTML = (S.start.n === 2 ? '<span class="pill">ESCOLHA 2</span>' : (S.start.s ? '<span class="pill">🌶️</span>' : '')) + phraseHTML(S.start, shown);
-  const R = $('#result');
-  R.textContent = S.phase === 'rated' ? `${RATES[S.last.n][0]} +${S.last.n}` : '';
-  $('#endBtn').hidden = S.ended;
-  reactUI();
-}
-
-function flipCard(){ const c = $('#card'); c.classList.remove('flipin'); void c.offsetWidth; c.classList.add('flipin'); }
-
-// ================= Eventos =================
-for (const dom of [0, 1]){
-  $(`#side${dom}`).addEventListener('click', e => {
-    if (!S || S.ended) return;
-    const p = sideP(dom);
-    if (online() && p !== ME) return;
-    const b = e.target.closest('[data-act]');
-    if (b){
-      const a = b.dataset.act;
-      if (a === 'reveal') dispatch(p, {t: 'reveal'});
-      else if (a === 'play'){ const ids = SEL.slice(); SEL = []; dispatch(p, {t: 'play', ids}); }
-      else if (a === 'rate') dispatch(p, {t: 'rate', n: +b.dataset.n});
-      else if (a === 'swap'){ SEL = []; dispatch(p, {t: 'swap'}); }
-      return;
-    }
-    const c = e.target.closest('.tc.pick');
-    if (!c || S.phase !== 'pick' || p !== S.cur) return;
-    const id = +c.dataset.id, i = SEL.indexOf(id);
-    if (i >= 0) SEL.splice(i, 1);
-    else if (SEL.length < S.start.n) SEL.push(id);
-    else { SEL.shift(); SEL.push(id); }
-    SFX.tick();
-    render();
-  });
-}
-$('#endBtn').onclick = () => { if (S) dispatch(online() ? ME : 0, {t: 'end'}); };
-
-// ================= Telas =================
-function overlay(html, kind){ $('#overlay').innerHTML = html; $('#overlay').classList.add('on'); OV = kind; reactUI(); }
-function hideOverlay(){ $('#overlay').classList.remove('on'); OV = null; reactUI(); }
-const LOGO = `<div class="logo"><img src="icons/icon.svg" alt="">QBAFO</div>`;
-
-function showEnd(){
-  const [a, b] = S.score, w = a === b ? -1 : (a > b ? 0 : 1);
-  const panel = `<div class="panel">${LOGO}
-    <div class="big">${w < 0 ? 'Empate! 🤝' : `${esc(nm(w))} venceu! 🏆`}</div>
-    <div class="score"><div>${esc(nm(0))}<b>😂 ${a}</b></div><div>${esc(nm(1))}<b>😂 ${b}</b></div></div>
-    <div class="muted">${S.turn} frase${S.turn === 1 ? '' : 's'} completada${S.turn === 1 ? '' : 's'}</div>
-    <button class="btn primary resume">Voltar ao jogo</button>
-    <div class="row"><button class="btn again">Nova partida</button><button class="btn leave">Sair</button></div></div>`;
-  overlay(online() ? panel : `<div class="dual"><div class="flip">${panel}</div>${panel}</div>`, 'end');
-  const me = online() ? ME : 0;
-  document.querySelectorAll('#overlay .resume').forEach(x => x.onclick = () => dispatch(me, {t: 'resume'}));
-  document.querySelectorAll('#overlay .again').forEach(x => x.onclick = () => dispatch(me, {t: 'again'}));
-  document.querySelectorAll('#overlay .leave').forEach(x => x.onclick = () => leave());
-}
-
-function pop(text, color){
-  const box = $('#pop'), el = box.firstElementChild;
-  box.classList.toggle('flip', flipView());
-  el.textContent = text;
-  el.style.textShadow = `0 4px 0 ${color || 'var(--accent)'}, 0 8px 24px rgba(0,0,0,.6)`;
-  el.style.fontSize = '64px';
-  const w = el.offsetWidth, max = innerWidth * .82;
-  if (w > max) el.style.fontSize = Math.floor(64 * max / w) + 'px';
-  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
-}
-
-// ================= Confete =================
-const FXOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CORES = ['#E40303','#FF8C00','#FFED00','#008026','#24408E','#732982','#5BCEFA','#F5A9B8','#FFFFFF','#FF218C'];
-let live = 0;
-function burst(x, y, n = 60, power = 2){
-  const layer = $('#fx');
-  if (!FXOK || !layer.animate) return;
-  n = Math.min(n, 300 - live);
-  for (let i = 0; i < n; i++){
-    const a = Math.random() * Math.PI * 2, sp = (2 + Math.random() * 6) * power;
-    let vx = Math.cos(a) * sp, vy = Math.sin(a) * sp - 2 * power, px = 0, py = 0, rot = Math.random() * 6, life = 1;
-    const vr = Math.random() * .4 - .2, decay = .012 + Math.random() * .016, size = 4 + Math.random() * 6;
-    const frames = Math.ceil(1 / decay), kf = [];
-    for (let f = 0; f <= frames; f++){
-      if (f % 4 === 0 || f === frames) kf.push({transform: `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(${rot.toFixed(2)}rad)`, opacity: Math.max(life, 0)});
-      vy += .18; vx *= .985; px += vx; py += vy; life -= decay; rot += vr;
-    }
-    const el = document.createElement('i');
-    el.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size / 2}px;background:${CORES[Math.floor(Math.random() * CORES.length)]}`;
-    layer.appendChild(el); live++;
-    const anim = el.animate(kf, {duration: frames * 16.7, easing: 'linear'});
-    anim.onfinish = anim.oncancel = () => { el.remove(); live--; };
-  }
-}
-function confetti(){
-  const w = innerWidth, h = innerHeight;
-  [[w * .2, h * .5], [w * .8, h * .5], [w * .5, h * .35]].forEach(([x, y], i) => setTimeout(() => burst(x, y, 70, 2), i * 150));
-}
-
-// ================= Sons =================
-const SFX = (() => {
-  let ac = null, on = store.get('qbafo-som') !== 'off';
-  function ctx(){
-    if (!ac){ const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); }
-    if (ac.state === 'suspended') ac.resume();
-    return ac;
-  }
-  function tone(f, d = .12, type = 'sine', v = .2, t = 0, f2 = null){
-    if (!on) return; const a = ctx(); if (!a) return;
-    const s0 = a.currentTime + t, o = a.createOscillator(), g = a.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, s0);
-    if (f2) o.frequency.exponentialRampToValueAtTime(f2, s0 + d);
-    g.gain.setValueAtTime(.0001, s0); g.gain.exponentialRampToValueAtTime(v, s0 + .012); g.gain.exponentialRampToValueAtTime(.0001, s0 + d);
-    o.connect(g).connect(a.destination); o.start(s0); o.stop(s0 + d + .03);
-  }
-  const vib = p => { if (!on) return; try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
-  return {
-    get on(){ return on; },
-    set(v){ on = v; store.set('qbafo-som', v ? 'on' : 'off'); if (v) tone(660, .12, 'triangle', .18); },
-    unlock(){ if (on) ctx(); },
-    tick(){ tone(900, .05, 'triangle', .1); },
-    reveal(){ tone(880, .14, 'triangle', .25); tone(1320, .2, 'triangle', .25, .12); vib(50); },
-    play(){ tone(300, .25, 'triangle', .2, 0, 900); tone(1200, .15, 'sine', .15, .2); vib(60); },
-    rate(n){
-      if (n === 0){ [392, 370, 349, 262].forEach((f, i) => tone(f, .32, 'sawtooth', .1, i * .26)); }
-      else if (n === 1) tone(660, .2, 'triangle', .2);
-      else if (n === 2){ tone(660, .15, 'triangle', .2); tone(880, .25, 'triangle', .2, .12); }
-      else { [523, 659, 784, 1047].forEach((f, i) => tone(f, .2, 'square', .1, i * .09)); vib([60, 40, 120]); }
-    },
-    join(){ [392, 523, 659].forEach((f, i) => tone(f, .18, 'triangle', .18, i * .1)); vib(80); },
-    react(){ tone(740, .07, 'sine', .12); tone(1110, .1, 'sine', .1, .06); }
-  };
-})();
-
-// ================= Reações (só com 2 celulares) =================
-// Não valem ponto: as risadas continuam sendo dadas pelos botões de 0 a 3.
-// Vão pela rede só como número da lista (nada de texto livre).
-const REACOES = ['😂', '🤣', '😱', '😳', '🙄', '💀', '🔥', '🌶️', '😈', '🫦', '🍆', '🏳️‍🌈'];
-let reactAt = 0;
-function reactOK(){ return online() && !!S && !OV && !!NET; }
-function reactUI(){
-  const ok = reactOK();
-  $('#reactBtn').hidden = !ok;
-  if (!ok) closeTray();
-}
-function closeTray(){ $('#reactTray').hidden = true; $('#reactBtn').classList.remove('on'); $('#reactBtn').setAttribute('aria-expanded', 'false'); }
-$('#reactTray').innerHTML = REACOES.map((e, i) => `<button role="menuitem" data-e="${i}" aria-label="Reagir com ${e}">${e}</button>`).join('');
-$('#reactBtn').onclick = e => {
-  e.stopPropagation();
-  const t = $('#reactTray');
-  if (!t.hidden) return closeTray();
-  t.hidden = false;
-  $('#reactBtn').classList.add('on'); $('#reactBtn').setAttribute('aria-expanded', 'true');
-  // abre logo acima do botão, centralizada e sem sair da tela
-  const b = $('#reactBtn').getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
-  t.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.left + b.width / 2 - w / 2)) + 'px';
-  t.style.top = Math.max(8, b.top - h - 8) + 'px';
-};
-$('#reactTray').onclick = e => {
-  e.stopPropagation();
-  const b = e.target.closest('[data-e]');
-  if (!b) return;
-  sendReact(+b.dataset.e);
-  closeTray();
-};
-document.addEventListener('pointerdown', e => {
-  if (!$('#reactTray').hidden && !e.target.closest('#reactTray,#reactBtn')) closeTray();
-});
-addEventListener('resize', closeTray);
-function sendReact(i){
-  if (!reactOK() || Date.now() - reactAt < 600) return;   // segura a metralhadora de emojis
-  reactAt = Date.now();
-  showReact(ME, i);
-  NET.send({t: 'react', e: i});
-}
-// Balão com o emoji: o seu sobe da sua mão; o da outra pessoa desce do lado de cima
-function showReact(p, i){
-  if (!REACOES[i] || !sideEl(p)) return;
-  const r = sideEl(p).getBoundingClientRect(), meu = p === bottomP();
-  const x = Math.max(36, Math.min(innerWidth - 36, r.left + r.width / 2 + (Math.random() * 80 - 40)));
-  const y = meu ? Math.max(110, r.top + 10) : Math.min(innerHeight - 60, r.bottom + 70);
-  const b = document.createElement('div');
-  b.className = 'bubble';
-  b.innerHTML = `<b>${REACOES[i]}</b>${p === ME ? '' : `<span>${esc(nm(p))}</span>`}`;
-  b.style.setProperty('--x', `calc(${x}px - 50%)`);
-  b.style.setProperty('--y', `calc(${y}px - 100%)`);
-  b.style.setProperty('--dy', meu ? '-90px' : '70px');
-  document.body.appendChild(b);
-  setTimeout(() => b.remove(), 2500);
-  if (p !== ME) SFX.react();
-}
-
-// ================= Rede (modo 2 celulares) =================
-const PREFIXO = 'qbafo-jogo-';
-const ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const novoCodigo = () => Array.from({length: 5}, () => ALFABETO[Math.floor(Math.random() * ALFABETO.length)]).join('');
-const PARAMS = new URLSearchParams(location.search);
-// Servidores que ajudam os celulares a se ligarem através de redes diferentes (STUN/TURN).
-// Para um servidor de retransmissão próprio (Metered), coloque o endereço de credenciais abaixo.
-const TURN_CREDENCIAIS = '';
-// Batida de coração econômica: um sinal a cada 5 s, e só quando este celular não mandou nada
-// nos últimos segundos (uma jogada ou um emoji já mostram que ele está ligado). Sem sinal por 15 s = caiu.
-const BATIDA = 5000, QUEDA = 15000;
-function marca(conn){
-  if (conn && !conn._marca){ const env = conn.send.bind(conn); conn.send = m => { conn.sentAt = Date.now(); return env(m); }; conn._marca = true; }
-  return conn;
-}
-function batida(conn){ if (conn && conn.open && Date.now() - (conn.sentAt || 0) >= BATIDA - 500) conn.send({t: 'ping'}); }
-let ICE = [
-  // servidor de retransmissão próprio (Metered, plano grátis de 500 MB por mês)
-  {urls: 'stun:stun.relay.metered.ca:80'},
-  {urls: ['turn:global.relay.metered.ca:80', 'turn:global.relay.metered.ca:80?transport=tcp',
-          'turn:global.relay.metered.ca:443', 'turns:global.relay.metered.ca:443?transport=tcp'],
-   username: '905f83df5d1e1e1c1c0b371e', credential: 'e/IKH1/HWYj5KYm7'},
-  {urls: 'stun:stun.l.google.com:19302'},
-  {urls: 'stun:stun.cloudflare.com:3478'},
-  {urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp'}
-];
-async function loadIce(){
-  if (!TURN_CREDENCIAIS) return;
-  try {
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
-    const extra = await (await fetch(TURN_CREDENCIAIS, {signal: ctl.signal})).json();
-    if (Array.isArray(extra) && extra.length) ICE = [...extra, ...ICE];
-  } catch (e) {}
-}
-function peerOpts(){
-  const ps = PARAMS.get('ps');   // só para testes com servidor local: ?ps=host:porta
-  if (!ps) return {debug: 0, config: {iceServers: ICE}};
-  const [host, port] = ps.split(':');
-  return {host, port: +port, path: '/', secure: false, debug: 0, config: {iceServers: ICE}};
-}
-function inviteUrl(code){
-  const u = new URL(location.pathname, location.origin);
-  u.searchParams.set('sala', code);
-  if (PARAMS.get('ps')) u.searchParams.set('ps', PARAMS.get('ps'));
-  return u.toString();
-}
-function loadScript(src){
-  return new Promise((ok, fail) => {
-    if (document.querySelector(`script[src="${src}"]`)) return ok();
-    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail;
-    document.head.appendChild(s);
-  });
-}
-async function loadNet(){ await loadScript('vendor/peerjs.min.js'); await loadScript('vendor/qrcode.js'); await loadIce(); }
-
-// O convidado recebe só a própria mão; a mão do outro vai como número, e o baralho não vai
-function view(p){ return {...S, poolI: null, poolC: null, hands: S.hands.map((h, i) => i === p ? h : h.length)}; }
-function sync(){
-  if (!NET || NET.role !== 'host') return;
-  const ev = NET.out; NET.out = [];
-  if (S && NET.conn && NET.conn.open) NET.conn.send({t: 'state', s: view(1), g: {names: G.names}, ev});
-}
-function applyState(m){
-  if (NET){ NET.gotState = true; clearTimeout(NET.t3); }
-  G.names = m.g.names;
-  const wasNew = !S;
-  S = m.s;
-  S.hands = S.hands.map(h => Array.isArray(h) ? h : Array.from({length: h}, (_, i) => ({id: -1 - i, t: ''})));
-  if (S.ended){ if (OV !== 'end') showEnd(); }
-  else if (OV) hideOverlay();
-  render();
-  if (wasNew) SFX.join();
-  for (const [name, ...args] of m.ev || []) { try { FXFN[name](...args); } catch (e) {} }
-  keepAwake();
-}
-
-async function createRoom(name, opts){
-  overlay(`<div class="panel">${LOGO}<div class="big">Criando a sala…</div></div>`, 'net');
-  try { await loadNet(); } catch (e) { return netError('Não consegui carregar a parte online. Abra o jogo com internet uma vez e tente de novo.'); }
-  MODE = 'online'; ME = 0;
-  G.names = [name, 'Convidado']; G.starter = 0;
-  const code = novoCodigo();
-  const peer = new Peer(PREFIXO + code, peerOpts());
-  NET = {role: 'host', peer, conn: null, code, out: [], last: 0, opts, send: m => NET.conn && NET.conn.open && NET.conn.send(m)};
-  peer.on('open', () => showLobby());
-  peer.on('error', err => {
-    if (err.type === 'unavailable-id'){ peer.destroy(); createRoom(name, opts); }
-    else if (!S) netError(netMsg(err));
-  });
-  peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => peer.reconnect(), 1000); });
-  peer.on('connection', conn => {
-    marca(conn);
-    if (NET.conn && NET.conn.open && Date.now() - NET.last < QUEDA){
-      conn.on('open', () => { conn.send({t: 'full'}); setTimeout(() => conn.close(), 600); });
-      return;
-    }
-    NET.conn = conn; NET.last = Date.now();
-    conn.on('data', m => onHostData(conn, m));
-    conn.on('close', () => { if (NET.conn === conn){ NET.conn = null; onDrop(); } });
-  });
-}
-function onHostData(conn, m){
-  if (!m || conn !== NET.conn) return;
-  NET.last = Date.now();
-  if (m.t === 'ping') return;
-  if (m.t === 'hello'){
-    G.names[1] = String(m.name || 'Convidado').slice(0, 14);
-    SFX.join(); keepAwake();
-    if (!S) newMatch(NET.opts);
-    else if (S.ended) showEnd();
-    else { hideOverlay(); render(); }
-    sync();
-  } else if (m.t === 'act' && m.a) act(1, m.a);
-  else if (m.t === 'react' && S && m.e in REACOES && Date.now() - (NET.lastReact || 0) >= 500){ NET.lastReact = Date.now(); showReact(1, m.e); }
-}
-
-async function joinRoom(code, name){
-  overlay(`<div class="panel">${LOGO}<div class="big">Entrando na sala ${esc(code)}…</div><button class="btn leave">Cancelar</button></div>`, 'net');
-  $('#overlay .leave').onclick = leave;
-  try { await loadNet(); } catch (e) { return netError('Não consegui carregar a parte online. Confira a internet.'); }
-  MODE = 'online'; ME = 1;
-  store.set('qbafo-nome', name);
-  const peer = new Peer(undefined, peerOpts());
-  NET = {role: 'guest', peer, conn: null, code, name, last: 0, send: m => NET.conn && NET.conn.open && NET.conn.send(m)};
-  NET.t1 = setTimeout(() => { if (!peer.open) netError('O servidor de conexão não respondeu. Confira a internet deste celular e tente de novo.', true); }, 12000);
-  peer.on('open', () => { clearTimeout(NET.t1); connectToHost(); });
-  peer.on('error', err => netError(err.type === 'peer-unavailable'
-    ? 'Sala não encontrada. Confira o código, ou peça para a outra pessoa criar uma sala nova.' : netMsg(err), err.type !== 'peer-unavailable'));
-  peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => peer.reconnect(), 1000); });
-}
-function connectToHost(){
-  if (!NET || NET.role !== 'guest' || NET.peer.destroyed) return;
-  if (NET.peer.disconnected) NET.peer.reconnect();
-  const conn = marca(NET.peer.connect(PREFIXO + NET.code, {reliable: true, serialization: 'json'}));
-  NET.conn = conn;
-  const falha = () => {
-    if (NET.conn !== conn || NET.gotState) return;
-    clearTimeout(NET.t2); NET.conn = null; try { conn.close(); } catch (e) {}
-    netError('Os celulares se encontraram, mas não conseguiram se ligar. A rede de um deles pode estar bloqueando a conexão. Tentem de novo e, se continuar, troquem a rede de um dos celulares (Wi-Fi ou dados móveis).', true);
-  };
-  clearTimeout(NET.t2); NET.gotState = false;
-  NET.t2 = setTimeout(() => { if (!conn.open) falha(); }, 15000);
-  conn.on('iceStateChanged', st => { if (st === 'failed') falha(); });
-  conn.on('open', () => {
-    clearTimeout(NET.t2); NET.last = Date.now(); conn.send({t: 'hello', name: NET.name});
-    NET.t3 = setTimeout(() => { if (NET.conn === conn && !NET.gotState) netError('Os celulares se ligaram, mas a sala não respondeu. Confira se quem criou a sala está com o jogo aberto na tela.', true); }, 8000);
-  });
-  conn.on('data', m => {
-    NET.last = Date.now();
-    if (m && m.t === 'state') applyState(m);
-    else if (m && m.t === 'full') netError('Essa sala já tem dois jogadores.');
-    else if (m && m.t === 'react' && S && m.e in REACOES) showReact(0, m.e);
-  });
-  conn.on('close', () => { if (NET.conn === conn){ NET.conn = null; onDrop(); } });
-}
-function onDrop(){
-  if (!NET) return;
-  if (NET.role === 'guest'){
-    overlay(`<div class="panel">${LOGO}<div class="big">A conexão caiu</div>
-      <div class="muted">Confira a internet dos dois celulares. A partida continua de onde parou.</div>
-      <button class="btn primary retry">Reconectar</button><button class="btn leave">Sair da sala</button></div>`, 'net');
-    $('#overlay .retry').onclick = () => { overlay(`<div class="panel">${LOGO}<div class="big">Reconectando…</div></div>`, 'net'); connectToHost(); };
-    $('#overlay .leave').onclick = leave;
-  } else if (S){
-    showLobby(`${nm(1)} saiu da partida. Quando abrir o link de novo, o jogo continua de onde parou.`);
-  }
-}
-function netMsg(err){
-  if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(err.type))
-    return 'Sem conexão com o servidor. O modo 2 celulares precisa de internet para conectar.';
-  if (err.type === 'browser-incompatible') return 'Este navegador não suporta o modo 2 celulares.';
-  return 'Algo deu errado na conexão (' + err.type + ').';
-}
-function netError(msg, retry){
-  overlay(`<div class="panel">${LOGO}<div class="big">Ops</div><div class="muted">${esc(msg)}</div>
-    ${retry ? '<button class="btn primary again-net">Tentar de novo</button>' : ''}
-    <button class="btn ${retry ? '' : 'primary'} leave">Voltar ao início</button></div>`, 'net');
-  const again = $('#overlay .again-net');
-  if (again) again.onclick = () => location.reload();
-  $('#overlay .leave').onclick = leave;
-}
-function leave(){
-  try { NET && NET.peer && NET.peer.destroy(); } catch (e) {}
-  location.href = location.pathname + (PARAMS.get('ps') ? '?ps=' + PARAMS.get('ps') : '');
-}
-function showLobby(aviso){
-  const url = inviteUrl(NET.code);
-  const q = qrcode(0, 'M'); q.addData(url); q.make();
-  const zap = 'https://wa.me/?text=' + encodeURIComponent('Bora jogar QBAFO? (+18) Entra na minha sala: ' + url);
-  overlay(`<div class="panel">${LOGO}
-    <div class="muted">${aviso ? esc(aviso) : 'Mostre o código só para quem você quer na partida: a pessoa aponta a câmera, ou abre o link.'}</div>
-    <div class="qr">${q.createSvgTag({cellSize: 4, margin: 2, scalable: true})}</div>
-    <div class="muted">Código da sala</div>
-    <div class="code" id="roomCode">${esc(NET.code)}</div>
-    <div class="row"><a class="btn zap" href="${zap}" target="_blank" rel="noopener">WhatsApp</a><button class="btn copy">Copiar link</button></div>
-    <div><b>Aguardando o outro jogador</b><span class="dots"></span></div>
-    <button class="btn leave">Cancelar</button></div>`, 'lobby');
-  $('#overlay .copy').onclick = async e => {
-    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copiado!'; }
-    catch (err) { prompt('Copie o link:', url); }
-  };
-  $('#overlay .leave').onclick = leave;
-}
-setInterval(() => {
-  if (!NET || !NET.conn || !NET.conn.open) return;
-  try { batida(NET.conn); } catch (e) {}
-  if (Date.now() - (NET.last || Date.now()) > QUEDA){
-    const c = NET.conn; NET.conn = null;
-    try { c.close(); } catch (e) {}
-    onDrop();
-  }
-}, BATIDA);
-addEventListener('pagehide', () => { try { NET && NET.conn && NET.conn.close(); } catch (e) {} });
-let wake = null;
-async function keepAwake(){
-  try { if ('wakeLock' in navigator && document.visibilityState === 'visible' && !wake){
-    wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; });
-  } } catch (e) {}
-}
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible') return;
-  if (S) keepAwake();
-  if (online() && NET && NET.role === 'guest' && S && !(NET.conn && NET.conn.open)) connectToHost();
-});
-
-// ================= Entrada: aviso + idade =================
-// Confere a idade e guarda só "maior de idade: sim" neste celular; a data não é guardada nem enviada.
-function ageGate(then){
-  if (store.get('qbafo-adulto') === 'sim') return then();
-  const ano = new Date().getFullYear();
-  const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  overlay(`<div class="panel">${LOGO}
-    <span class="badge18">18+</span>
-    <div class="warn18"><b>Conteúdo adulto.</b> O QBAFO tem humor ácido, palavrões e piadas de teor sexual.
-      É só para maiores de 18 anos. Se você tem menos de 18, feche esta página.</div>
+  <div class="gate" id="gate" hidden>
+    <div class="warn18"><b>Conteúdo adulto.</b> Os jogos desta área têm humor ácido, palavrões e piadas de teor sexual.
+      São só para maiores de 18 anos. Se você tem menos de 18, feche esta página.</div>
     <div class="muted">Sua data de nascimento</div>
     <div class="dob">
-      <select id="dd" aria-label="Dia"><option value="">Dia</option>${Array.from({length: 31}, (_, i) => `<option>${i + 1}</option>`).join('')}</select>
-      <select id="mm" aria-label="Mês"><option value="">Mês</option>${meses.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select>
-      <select id="yy" aria-label="Ano"><option value="">Ano</option>${Array.from({length: 100}, (_, i) => `<option>${ano - i}</option>`).join('')}</select>
+      <select id="dd" aria-label="Dia"></select>
+      <select id="mm" aria-label="Mês"></select>
+      <select id="yy" aria-label="Ano"></select>
     </div>
     <div class="err" id="ageErr"></div>
     <button class="btn primary" id="ageBtn">Entrar</button>
-    <div class="muted" style="font-size:12px">A data só é conferida neste aparelho. Ela não é guardada nem enviada para lugar nenhum.</div></div>`, 'age');
-  $('#ageBtn').onclick = () => {
-    const d = +$('#dd').value, m = +$('#mm').value, y = +$('#yy').value;
-    if (!d || !m || !y){ $('#ageErr').textContent = 'Preencha dia, mês e ano.'; return; }
-    const nasc = new Date(y, m - 1, d);
-    if (nasc.getMonth() !== m - 1){ $('#ageErr').textContent = 'Essa data não existe.'; return; }
-    const hoje = new Date();
-    let idade = hoje.getFullYear() - y;
-    if (hoje.getMonth() < m - 1 || (hoje.getMonth() === m - 1 && hoje.getDate() < d)) idade--;
-    if (idade < 18){
-      overlay(`<div class="panel">${LOGO}<div class="big">Este jogo é só para maiores de 18 anos.</div>
-        <div class="muted">Que tal jogar outra coisa? Até mais! 👋</div></div>`, 'blocked');
-      return;
-    }
-    store.set('qbafo-adulto', 'sim');
-    then();
-  };
-}
+    <div class="muted" style="font-size:12px">A data só é conferida neste aparelho. Ela não é guardada nem enviada para lugar nenhum.</div>
+  </div>
 
-// ================= Entrada: senha =================
-async function unlock(pass){
-  const res = await fetch('cartas.trancado', {cache: 'no-cache'});
-  if (!res.ok) throw new Error('sem-arquivo');
-  const box = await res.json();
-  if (box.app !== 'qbafo') throw new Error('formato');
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: unb64(box.salt), iterations: box.iter || ITER},
-    base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
-  let plain;
-  try { plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(box.iv)}, key, unb64(box.data)); }
-  catch (e) { throw new Error('senha'); }
-  return JSON.parse(new TextDecoder().decode(plain));
-}
-function rememberedPass(){
-  try { const r = JSON.parse(store.get('qbafo-senha') || 'null'); if (r && r.exp > Date.now()) return r.p; } catch (e) {}
-  store.del('qbafo-senha');
-  return null;
-}
-async function passGate(then){
-  const saved = rememberedPass();
-  if (saved){
-    overlay(`<div class="panel">${LOGO}<div class="big">Destrancando…</div></div>`, 'pass');
-    try { DECK = await unlock(saved); return then(); }
-    catch (e) { store.del('qbafo-senha'); if (e.message === 'sem-arquivo') return noFile(); }
-  }
-  overlay(`<div class="panel">${LOGO}
-    <div class="muted">As cartas estão trancadas. Digite a senha que te passaram.</div>
-    <input type="password" id="pw" placeholder="Senha" autocomplete="current-password">
-    <label class="check"><input type="checkbox" id="rem" checked> Lembrar neste celular por ${LEMBRAR_DIAS} dias</label>
-    <div class="err" id="pwErr"></div>
-    <button class="btn primary" id="pwBtn">Destrancar</button>
-    <div class="muted" style="font-size:12px">Foi convidado para uma partida? Abra o link ou o QR code da sala: quem entra por convite não precisa de senha.</div></div>`, 'pass');
-  const go = async () => {
-    const p = $('#pw').value;
-    if (!p){ $('#pwErr').textContent = 'Digite a senha.'; return; }
-    $('#pwBtn').disabled = true; $('#pwBtn').textContent = 'Destrancando…'; $('#pwErr').textContent = '';
-    try {
-      DECK = await unlock(p);
-      if ($('#rem').checked) store.set('qbafo-senha', JSON.stringify({p, exp: Date.now() + LEMBRAR_DIAS * 864e5}));
-      then();
-    } catch (e) {
-      if (e.message === 'sem-arquivo') return noFile();
-      $('#pwErr').textContent = e.message === 'senha' ? 'Senha incorreta.' : 'Não consegui abrir as cartas. Confira a internet e tente de novo.';
-      $('#pwBtn').disabled = false; $('#pwBtn').textContent = 'Destrancar';
-    }
-  };
-  $('#pwBtn').onclick = go;
-  $('#pw').onkeydown = e => { if (e.key === 'Enter') go(); };
-}
-function noFile(){
-  overlay(`<div class="panel">${LOGO}<div class="big">As cartas ainda não chegaram</div>
-    <div class="muted">O arquivo <b>cartas.trancado</b> não está no site. Gere o arquivo na ferramenta <b>trancar.html</b> e suba no repositório.</div></div>`, 'nofile');
-}
-
-// ================= Tela inicial =================
-function startScreen(){
-  const nome = store.get('qbafo-nome') || '';
-  const spicyN = DECK.ini.filter(c => c.s).length + DECK.cont.filter(c => c.s).length;
-  const ver = store.get('qbafo-versao') === 'cega' ? 'cega' : 'ver';
-  overlay(`<div class="panel">${LOGO}
-    <div class="muted">Cartas que completam frases · para 2 · +18</div>
-    <div class="themes" role="radiogroup" aria-label="Versão">
-      <button data-ver="ver">👀 Vendo as cartas</button><button data-ver="cega">🙈 A cegas</button>
-    </div>
-    ${spicyN ? `<div class="themes" role="radiogroup" aria-label="Modo apimentado">
-      <button data-spicy="0">Sem 🌶️</button><button data-spicy="1">🌶️ Apimentado (${spicyN})</button></div>` : ''}
-    <div class="themes" role="tablist" aria-label="Modo">
-      <button data-mode-pick="mesa">📱 1 celular</button><button data-mode-pick="online">📲 2 celulares</button>
-    </div>
-    <div class="stack" id="modeMesa">
-      <div class="muted">Celular deitado na mesa entre os dois · funciona sem internet</div>
-      <input id="n2" maxlength="14" placeholder="Jogador de cima">
-      <input id="n1" maxlength="14" placeholder="Jogador de baixo">
-      <button class="btn primary" id="startBtn">Começar</button>
-    </div>
-    <div class="stack" id="modeOnline" hidden>
-      <div class="muted">Cada um no seu celular · precisa de internet só para conectar</div>
-      <input id="myName" maxlength="14" placeholder="Seu nome" value="${esc(nome)}">
-      <button class="btn primary" id="createBtn">Criar sala</button>
-      <div class="or">ou entre com um código</div>
-      <div class="row"><input id="codeIn" maxlength="5" placeholder="Código" autocapitalize="characters" autocomplete="off"><button class="btn" id="enterBtn">Entrar</button></div>
-    </div>
-    <div class="rules">
-      <b>Como jogar:</b> aparece uma frase com lacuna. Quem completa escolhe uma carta da mão
-      (ou duas, nas cartas <b>ESCOLHA 2</b>) e o outro dá as risadas: de 😐 0 a 🤣 3. A vez alterna.<br>
-      • <b>Vendo:</b> você escolhe a carta · <b>A cegas:</b> toca numa carta virada e reza<br>
-      • Cada um tem ${MAO} cartas; acabou, chegam mais ${MAO}<br>
-      • Joguem quanto quiserem e toquem em <b>Encerrar</b> para ver quem riu mais</div>
-    <a class="btn" href="decida.html">💍🔥🔪💋 Jogar DECIDA</a>
-    ${prefs()}
-    <button class="linkbtn" id="forget">Esquecer a senha neste celular</button></div>`, 'start');
-  let spicy = false;
-  const paint = () => {
-    document.querySelectorAll('[data-ver]').forEach(b => b.classList.toggle('on', b.dataset.ver === store.get('qbafo-versao') || (b.dataset.ver === 'ver' && store.get('qbafo-versao') !== 'cega')));
-    document.querySelectorAll('[data-spicy]').forEach(b => b.classList.toggle('on', (b.dataset.spicy === '1') === spicy));
-  };
-  document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { store.set('qbafo-versao', b.dataset.ver); paint(); });
-  document.querySelectorAll('[data-spicy]').forEach(b => b.onclick = () => { spicy = b.dataset.spicy === '1'; paint(); });
-  store.set('qbafo-versao', ver); paint();
-  const pickMode = m => {
-    $('#modeMesa').hidden = m !== 'mesa'; $('#modeOnline').hidden = m !== 'online';
-    document.querySelectorAll('[data-mode-pick]').forEach(b => b.classList.toggle('on', b.dataset.modePick === m));
-    store.set('qbafo-modo', m);
-  };
-  document.querySelectorAll('[data-mode-pick]').forEach(b => b.onclick = () => pickMode(b.dataset.modePick));
-  pickMode(store.get('qbafo-modo') === 'online' ? 'online' : 'mesa');
-  const opts = () => ({ver: store.get('qbafo-versao') === 'cega' ? 'cega' : 'ver', spicy});
-  $('#startBtn').onclick = () => {
-    SFX.unlock(); MODE = 'mesa';
-    G.names = [$('#n1').value.trim() || 'Jogador de baixo', $('#n2').value.trim() || 'Jogador de cima'];
-    G.starter = 0; newMatch(opts());
-  };
-  const meuNome = () => { const n = $('#myName').value.trim() || 'Jogador'; store.set('qbafo-nome', n); return n; };
-  $('#createBtn').onclick = () => { SFX.unlock(); createRoom(meuNome(), opts()); };
-  $('#codeIn').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
-  $('#enterBtn').onclick = () => {
-    const c = $('#codeIn').value;
-    if (c.length !== 5){ $('#codeIn').focus(); return; }
-    SFX.unlock(); joinRoom(c, meuNome());
-  };
-  $('#forget').onclick = () => { store.del('qbafo-senha'); location.reload(); };
-  bindPrefs();
-}
-function joinScreen(code){
-  overlay(`<div class="panel">${LOGO}
-    <div class="big">Convite para a sala <b>${esc(code)}</b></div>
-    <input id="myName" maxlength="14" placeholder="Seu nome" value="${esc(store.get('qbafo-nome') || '')}">
-    <button class="btn primary" id="joinBtn">Entrar na sala</button>
-    ${prefs()}</div>`, 'join');
-  $('#joinBtn').onclick = () => { SFX.unlock(); joinRoom(code, $('#myName').value.trim() || 'Convidado'); };
-  bindPrefs();
-}
-function prefs(){
-  return `<div class="row">
-    <div class="themes"><button data-theme-pick="dark">🌙</button><button data-theme-pick="light">☀️</button></div>
-    <div class="themes"><button data-sound-pick="on">🔊</button><button data-sound-pick="off">🔇</button></div></div>`;
-}
-function bindPrefs(){
-  const paint = () => {
-    document.querySelectorAll('[data-theme-pick]').forEach(b => b.classList.toggle('on', b.dataset.themePick === document.documentElement.dataset.theme));
-    document.querySelectorAll('[data-sound-pick]').forEach(b => b.classList.toggle('on', (b.dataset.soundPick === 'on') === SFX.on));
-  };
-  document.querySelectorAll('[data-theme-pick]').forEach(b => b.onclick = () => { setTheme(b.dataset.themePick); paint(); });
-  document.querySelectorAll('[data-sound-pick]').forEach(b => b.onclick = () => { SFX.set(b.dataset.soundPick === 'on'); paint(); });
-  paint();
+  <div class="themes" role="radiogroup" aria-label="Tema">
+    <button data-theme-pick="dark" role="radio">🌙 Escuro</button>
+    <button data-theme-pick="light" role="radio">☀️ Claro</button>
+  </div>
+  <div class="foot">A senha é pedida ao abrir cada jogo e fica lembrada por 30 dias.</div>
+</main>
+<script>
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+};
+const $ = s => document.querySelector(s);
+function currentTheme(){
+  const t = store.get('qbafo-tema');
+  if (t === 'light' || t === 'dark') return t;
+  return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 function setTheme(t){
   document.documentElement.dataset.theme = t;
   document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#f6f2fb' : '#16121f';
+  document.querySelectorAll('[data-theme-pick]').forEach(b => {
+    const on = b.dataset.themePick === t;
+    b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+  });
   store.set('qbafo-tema', t);
 }
+document.querySelectorAll('[data-theme-pick]').forEach(b => b.onclick = () => setTheme(b.dataset.themePick));
+setTheme(currentTheme());
 
-// ================= Início =================
-(function boot(){
-  let t = store.get('qbafo-tema');
-  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  setTheme(t);
-  const sala = (PARAMS.get('sala') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
-  if (sala) ageGate(() => joinScreen(sala));
-  else ageGate(() => passGate(startScreen));
-})();
+// Aviso +18: a mesma checagem dos jogos (guarda só "maior de idade: sim")
+function showGames(){ $('#gate').hidden = true; $('#games').hidden = false; }
+if (store.get('qbafo-adulto') === 'sim') showGames();
+else {
+  const ano = new Date().getFullYear();
+  const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  $('#dd').innerHTML = '<option value="">Dia</option>' + Array.from({length: 31}, (_, i) => `<option>${i + 1}</option>`).join('');
+  $('#mm').innerHTML = '<option value="">Mês</option>' + meses.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+  $('#yy').innerHTML = '<option value="">Ano</option>' + Array.from({length: 100}, (_, i) => `<option>${ano - i}</option>`).join('');
+  $('#gate').hidden = false;
+  $('#ageBtn').onclick = () => {
+    const d = +$('#dd').value, m = +$('#mm').value, y = +$('#yy').value;
+    if (!d || !m || !y){ $('#ageErr').textContent = 'Preencha dia, mês e ano.'; return; }
+    if (new Date(y, m - 1, d).getMonth() !== m - 1){ $('#ageErr').textContent = 'Essa data não existe.'; return; }
+    const hoje = new Date();
+    let idade = hoje.getFullYear() - y;
+    if (hoje.getMonth() < m - 1 || (hoje.getMonth() === m - 1 && hoje.getDate() < d)) idade--;
+    if (idade < 18){
+      $('#gate').innerHTML = '<div style="font-size:22px;font-weight:800">Esta área é só para maiores de 18 anos.</div><div class="muted">Que tal jogar outra coisa? Até mais! 👋</div>';
+      return;
+    }
+    store.set('qbafo-adulto', 'sim');
+    showGames();
+  };
+}
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
