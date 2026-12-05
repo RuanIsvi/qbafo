@@ -660,8 +660,13 @@ const novoCodigo = () => Array.from({length: 5}, () => ALFABETO[Math.floor(Math.
 const PARAMS = new URLSearchParams(location.search);
 // Servidores que ajudam os celulares a se ligarem através de redes diferentes (STUN/TURN).
 // Para um servidor de retransmissão próprio (Metered), coloque o endereço de credenciais abaixo.
-const TURN_CREDENCIAIS = 'https://orgulhodesobra.metered.live/api/v1/turn/credentials?apiKey=6b135a1cfddbc57a9fec5c24';
+const TURN_CREDENCIAIS = '';
 let ICE = [
+  // servidor de retransmissão próprio (Metered, plano grátis de 500 MB por mês)
+  {urls: 'stun:stun.relay.metered.ca:80'},
+  {urls: ['turn:global.relay.metered.ca:80', 'turn:global.relay.metered.ca:80?transport=tcp',
+          'turn:global.relay.metered.ca:443', 'turns:global.relay.metered.ca:443?transport=tcp'],
+   username: '905f83df5d1e1e1c1c0b371e', credential: 'e/IKH1/HWYj5KYm7'},
   {urls: 'stun:stun.l.google.com:19302'},
   {urls: 'stun:stun.cloudflare.com:3478'},
   {urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp'}
