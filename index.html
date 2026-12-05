@@ -661,6 +661,14 @@ const PARAMS = new URLSearchParams(location.search);
 // Servidores que ajudam os celulares a se ligarem através de redes diferentes (STUN/TURN).
 // Para um servidor de retransmissão próprio (Metered), coloque o endereço de credenciais abaixo.
 const TURN_CREDENCIAIS = '';
+// Batida de coração econômica: um sinal a cada 5 s, e só quando este celular não mandou nada
+// nos últimos segundos (uma jogada ou um emoji já mostram que ele está ligado). Sem sinal por 15 s = caiu.
+const BATIDA = 5000, QUEDA = 15000;
+function marca(conn){
+  if (conn && !conn._marca){ const env = conn.send.bind(conn); conn.send = m => { conn.sentAt = Date.now(); return env(m); }; conn._marca = true; }
+  return conn;
+}
+function batida(conn){ if (conn && conn.open && Date.now() - (conn.sentAt || 0) >= BATIDA - 500) conn.send({t: 'ping'}); }
 let ICE = [
   // servidor de retransmissão próprio (Metered, plano grátis de 500 MB por mês)
   {urls: 'stun:stun.relay.metered.ca:80'},
@@ -736,7 +744,8 @@ async function createRoom(name, opts){
   });
   peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => peer.reconnect(), 1000); });
   peer.on('connection', conn => {
-    if (NET.conn && NET.conn.open && Date.now() - NET.last < 8000){
+    marca(conn);
+    if (NET.conn && NET.conn.open && Date.now() - NET.last < QUEDA){
       conn.on('open', () => { conn.send({t: 'full'}); setTimeout(() => conn.close(), 600); });
       return;
     }
@@ -777,7 +786,7 @@ async function joinRoom(code, name){
 function connectToHost(){
   if (!NET || NET.role !== 'guest' || NET.peer.destroyed) return;
   if (NET.peer.disconnected) NET.peer.reconnect();
-  const conn = NET.peer.connect(PREFIXO + NET.code, {reliable: true, serialization: 'json'});
+  const conn = marca(NET.peer.connect(PREFIXO + NET.code, {reliable: true, serialization: 'json'}));
   NET.conn = conn;
   const falha = () => {
     if (NET.conn !== conn || NET.gotState) return;
@@ -849,13 +858,13 @@ function showLobby(aviso){
 }
 setInterval(() => {
   if (!NET || !NET.conn || !NET.conn.open) return;
-  try { NET.conn.send({t: 'ping'}); } catch (e) {}
-  if (Date.now() - (NET.last || Date.now()) > 8000){
+  try { batida(NET.conn); } catch (e) {}
+  if (Date.now() - (NET.last || Date.now()) > QUEDA){
     const c = NET.conn; NET.conn = null;
     try { c.close(); } catch (e) {}
     onDrop();
   }
-}, 2000);
+}, BATIDA);
 addEventListener('pagehide', () => { try { NET && NET.conn && NET.conn.close(); } catch (e) {} });
 let wake = null;
 async function keepAwake(){
